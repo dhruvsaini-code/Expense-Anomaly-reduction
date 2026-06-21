@@ -1,0 +1,772 @@
+Transaction_ID,Date,Time,Category,Amount,Description,Payment_Method,Is_Anomaly,Anomaly_Type
+TXN-1000,2026-01-01,09:15,Travel,154.0,Uber ride,UPI,False,Normal
+TXN-1001,2026-01-01,10:30,Rent,22860.0,Monthly house rent,Net Banking,False,Normal
+TXN-1002,2026-01-01,15:20,Food,139.37,Cafe coffee day,UPI,False,Normal
+TXN-1003,2026-01-01,18:30,Travel,167.0,Uber ride,UPI,False,Normal
+TXN-1004,2026-01-02,09:15,Travel,100.0,Auto fare,UPI,False,Normal
+TXN-1005,2026-01-02,15:43,Food,1056.35,Grocery supermarket,UPI,False,Normal
+TXN-1006,2026-01-02,18:30,Travel,137.0,Uber ride,UPI,False,Normal
+TXN-1007,2026-01-03,17:17,Shopping,3235.0,Amazon purchase,UPI,False,Normal
+TXN-1008,2026-01-03,17:27,Food,2437.39,Swiggy order,UPI,False,Normal
+TXN-1009,2026-01-03,18:45,Travel,1046.0,Petrol pump,Debit Card,False,Normal
+TXN-1010,2026-01-03,21:46,Food,750.91,McDonalds lunch,UPI,False,Normal
+TXN-1011,2026-01-04,09:19,Food,317.75,Swiggy order,Credit Card,False,Normal
+TXN-1012,2026-01-04,17:45,Travel,434.0,Petrol pump,Debit Card,False,Normal
+TXN-1013,2026-01-04,20:30,Entertainment,1521.0,Spotify premium,Credit Card,False,Normal
+TXN-1014,2026-01-05,08:05,Subscriptions,2000.0,Gym membership,Debit Card,True,Duplicate Charge (Subscription Leak)
+TXN-1015,2026-01-05,08:10,Subscriptions,2000.0,Gym membership,Debit Card,True,Duplicate Charge (Subscription Leak)
+TXN-1016,2026-01-05,09:09,Food,868.25,McDonalds lunch,Credit Card,False,Normal
+TXN-1017,2026-01-05,09:15,Travel,127.0,Uber ride,UPI,False,Normal
+TXN-1018,2026-01-05,11:00,Subscriptions,2000.0,Gym membership,Debit Card,False,Normal
+TXN-1019,2026-01-05,13:28,Food,1302.48,Local tea stall,Debit Card,False,Normal
+TXN-1020,2026-01-05,17:56,Shopping,1137.0,Footwear store,Debit Card,False,Normal
+TXN-1021,2026-01-05,18:30,Travel,94.0,Metro recharge,UPI,False,Normal
+TXN-1022,2026-01-06,09:15,Travel,215.0,Uber ride,UPI,False,Normal
+TXN-1023,2026-01-06,16:06,Food,272.71,Zomato order,UPI,False,Normal
+TXN-1024,2026-01-06,18:30,Travel,142.0,Auto fare,UPI,False,Normal
+TXN-1025,2026-01-06,20:40,Food,202.98,Cafe coffee day,UPI,False,Normal
+TXN-1026,2026-01-07,09:15,Travel,127.0,Metro recharge,UPI,False,Normal
+TXN-1027,2026-01-07,12:41,Food,235.36,McDonalds lunch,UPI,False,Normal
+TXN-1028,2026-01-07,14:08,Food,421.71,Fine dining dinner,UPI,False,Normal
+TXN-1029,2026-01-07,18:30,Travel,141.0,Uber ride,UPI,False,Normal
+TXN-1030,2026-01-08,08:04,Food,368.36,Fine dining dinner,Debit Card,False,Normal
+TXN-1031,2026-01-08,08:34,Food,124.58,Local tea stall,Debit Card,False,Normal
+TXN-1032,2026-01-08,09:15,Travel,121.0,Uber ride,UPI,False,Normal
+TXN-1033,2026-01-08,14:26,Food,338.89,Swiggy order,UPI,False,Normal
+TXN-1034,2026-01-08,17:48,Shopping,1363.0,Amazon purchase,Debit Card,False,Normal
+TXN-1035,2026-01-08,18:30,Travel,203.0,Metro recharge,UPI,False,Normal
+TXN-1036,2026-01-09,09:15,Travel,124.0,Auto fare,UPI,False,Normal
+TXN-1037,2026-01-09,14:58,Food,495.36,Fine dining dinner,Debit Card,False,Normal
+TXN-1038,2026-01-09,18:30,Travel,141.0,Metro recharge,UPI,False,Normal
+TXN-1039,2026-01-09,22:42,Food,159.44,Fine dining dinner,Cash,False,Normal
+TXN-1040,2026-01-10,14:15,Utilities,3863.0,Electricity bill,UPI,False,Normal
+TXN-1041,2026-01-10,15:32,Shopping,6153.0,Footwear store,Credit Card,False,Normal
+TXN-1042,2026-01-10,16:51,Food,417.89,Swiggy order,UPI,False,Normal
+TXN-1043,2026-01-10,18:57,Food,226.03,Swiggy order,UPI,False,Normal
+TXN-1044,2026-01-10,21:32,Food,344.11,McDonalds lunch,Credit Card,False,Normal
+TXN-1045,2026-01-11,11:11,Food,326.74,Fine dining dinner,UPI,False,Normal
+TXN-1046,2026-01-11,11:58,Shopping,2960.0,Footwear store,UPI,False,Normal
+TXN-1047,2026-01-11,16:51,Food,428.74,Cafe coffee day,Cash,False,Normal
+TXN-1048,2026-01-11,21:30,Entertainment,2259.0,Spotify premium,Credit Card,False,Normal
+TXN-1049,2026-01-12,09:15,Travel,117.0,Metro recharge,UPI,False,Normal
+TXN-1050,2026-01-12,09:52,Food,315.3,Zomato order,Cash,False,Normal
+TXN-1051,2026-01-12,14:03,Food,109.51,Local tea stall,UPI,False,Normal
+TXN-1052,2026-01-12,18:30,Travel,103.0,Uber ride,UPI,False,Normal
+TXN-1053,2026-01-13,08:08,Food,215.38,Local tea stall,UPI,False,Normal
+TXN-1054,2026-01-13,09:15,Travel,175.0,Metro recharge,UPI,False,Normal
+TXN-1055,2026-01-13,10:25,Food,331.17,McDonalds lunch,UPI,False,Normal
+TXN-1056,2026-01-13,18:30,Travel,131.0,Metro recharge,UPI,False,Normal
+TXN-1057,2026-01-13,20:02,Food,392.82,Swiggy order,Credit Card,False,Normal
+TXN-1058,2026-01-14,09:15,Travel,81.0,Metro recharge,UPI,False,Normal
+TXN-1059,2026-01-14,15:36,Shopping,6079.0,Decathlon sports,Debit Card,False,Normal
+TXN-1060,2026-01-14,17:47,Food,363.55,Fine dining dinner,Credit Card,False,Normal
+TXN-1061,2026-01-14,18:27,Food,545.09,Fine dining dinner,UPI,False,Normal
+TXN-1062,2026-01-14,18:30,Travel,208.0,Uber ride,UPI,False,Normal
+TXN-1063,2026-01-14,22:29,Food,496.51,Grocery supermarket,UPI,False,Normal
+TXN-1064,2026-01-15,08:00,Subscriptions,649.0,Netflix monthly,Credit Card,False,Normal
+TXN-1065,2026-01-15,08:05,Subscriptions,820.0,GitHub Copilot,Credit Card,False,Normal
+TXN-1066,2026-01-15,09:15,Travel,183.0,Auto fare,UPI,False,Normal
+TXN-1067,2026-01-15,10:19,Food,843.4,Cafe coffee day,Debit Card,False,Normal
+TXN-1068,2026-01-15,15:51,Food,110.76,Swiggy order,UPI,False,Normal
+TXN-1069,2026-01-15,18:30,Travel,163.0,Auto fare,UPI,False,Normal
+TXN-1070,2026-01-16,09:15,Travel,215.0,Metro recharge,UPI,False,Normal
+TXN-1071,2026-01-16,09:45,Food,358.49,Grocery supermarket,Credit Card,False,Normal
+TXN-1072,2026-01-16,18:30,Travel,214.0,Metro recharge,UPI,False,Normal
+TXN-1073,2026-01-16,20:40,Food,147.72,Local tea stall,UPI,False,Normal
+TXN-1074,2026-01-16,21:20,Food,148.96,Grocery supermarket,UPI,False,Normal
+TXN-1075,2026-01-17,13:44,Food,564.2,Local tea stall,Cash,False,Normal
+TXN-1076,2026-01-17,13:54,Food,325.63,Cafe coffee day,Credit Card,False,Normal
+TXN-1077,2026-01-17,14:45,Travel,1197.0,Petrol pump,UPI,False,Normal
+TXN-1078,2026-01-18,08:43,Food,1921.28,Zomato order,Cash,False,Normal
+TXN-1079,2026-01-18,10:03,Food,159.51,Fine dining dinner,Credit Card,False,Normal
+TXN-1080,2026-01-18,12:45,Travel,1460.0,Petrol pump,Debit Card,False,Normal
+TXN-1081,2026-01-18,21:30,Entertainment,1106.0,BookMyShow booking,Credit Card,False,Normal
+TXN-1082,2026-01-19,09:15,Travel,111.0,Uber ride,UPI,False,Normal
+TXN-1083,2026-01-19,10:17,Food,364.81,McDonalds lunch,Cash,False,Normal
+TXN-1084,2026-01-19,17:02,Food,375.44,Cafe coffee day,UPI,False,Normal
+TXN-1085,2026-01-19,18:30,Travel,165.0,Uber ride,UPI,False,Normal
+TXN-1086,2026-01-19,22:20,Food,154.15,Fine dining dinner,UPI,False,Normal
+TXN-1087,2026-01-20,09:15,Travel,129.0,Auto fare,UPI,False,Normal
+TXN-1088,2026-01-20,14:28,Food,203.1,Local tea stall,UPI,False,Normal
+TXN-1089,2026-01-20,15:32,Food,131.42,Fine dining dinner,Debit Card,False,Normal
+TXN-1090,2026-01-20,17:56,Shopping,4931.0,Electronics purchase,Debit Card,False,Normal
+TXN-1091,2026-01-20,18:30,Travel,92.0,Metro recharge,UPI,False,Normal
+TXN-1092,2026-01-21,09:15,Travel,142.0,Metro recharge,UPI,False,Normal
+TXN-1093,2026-01-21,09:31,Food,382.19,Grocery supermarket,UPI,False,Normal
+TXN-1094,2026-01-21,18:30,Travel,204.0,Uber ride,UPI,False,Normal
+TXN-1095,2026-01-21,19:50,Food,224.37,Organic veggies shop,UPI,False,Normal
+TXN-1096,2026-01-22,09:15,Travel,87.0,Auto fare,UPI,False,Normal
+TXN-1097,2026-01-22,18:30,Travel,132.0,Auto fare,UPI,False,Normal
+TXN-1098,2026-01-22,22:53,Food,349.57,Local tea stall,UPI,False,Normal
+TXN-1099,2026-01-23,09:15,Travel,171.0,Metro recharge,UPI,False,Normal
+TXN-1100,2026-01-23,11:15,Food,1383.24,McDonalds lunch,Credit Card,False,Normal
+TXN-1101,2026-01-23,11:29,Food,352.27,Cafe coffee day,Credit Card,False,Normal
+TXN-1102,2026-01-23,15:25,Shopping,916.0,Myntra shopping,Credit Card,False,Normal
+TXN-1103,2026-01-23,18:30,Travel,137.0,Uber ride,UPI,False,Normal
+TXN-1104,2026-01-23,21:18,Food,634.98,McDonalds lunch,UPI,False,Normal
+TXN-1105,2026-01-24,15:00,Shopping,4143.0,Amazon purchase,Debit Card,False,Normal
+TXN-1106,2026-01-24,17:00,Food,511.94,Organic veggies shop,UPI,False,Normal
+TXN-1107,2026-01-25,10:11,Food,669.92,Zomato order,UPI,False,Normal
+TXN-1108,2026-01-25,13:56,Food,407.57,Swiggy order,UPI,False,Normal
+TXN-1109,2026-01-25,14:04,Shopping,6123.0,Myntra shopping,Credit Card,False,Normal
+TXN-1110,2026-01-26,09:15,Travel,217.0,Auto fare,UPI,False,Normal
+TXN-1111,2026-01-26,13:04,Food,45200.0,Expensive Food Outing / Catering,UPI,True,Global Outlier (High Amount)
+TXN-1112,2026-01-26,18:30,Travel,175.0,Uber ride,UPI,False,Normal
+TXN-1113,2026-01-26,21:29,Food,447.21,Grocery supermarket,UPI,False,Normal
+TXN-1114,2026-01-27,09:15,Travel,163.0,Metro recharge,UPI,False,Normal
+TXN-1115,2026-01-27,14:01,Food,89.4,McDonalds lunch,Credit Card,False,Normal
+TXN-1116,2026-01-27,18:30,Travel,219.0,Auto fare,UPI,False,Normal
+TXN-1117,2026-01-28,09:15,Travel,174.0,Auto fare,UPI,False,Normal
+TXN-1118,2026-01-28,12:11,Food,250.77,Organic veggies shop,Cash,False,Normal
+TXN-1119,2026-01-28,13:49,Shopping,2882.0,Decathlon sports,Credit Card,False,Normal
+TXN-1120,2026-01-28,17:42,Food,156.26,Cafe coffee day,UPI,False,Normal
+TXN-1121,2026-01-28,18:30,Travel,125.0,Uber ride,UPI,False,Normal
+TXN-1122,2026-01-29,09:15,Travel,199.0,Auto fare,UPI,False,Normal
+TXN-1123,2026-01-29,17:52,Food,229.88,Cafe coffee day,Cash,False,Normal
+TXN-1124,2026-01-29,18:30,Travel,100.0,Metro recharge,UPI,False,Normal
+TXN-1125,2026-01-29,21:33,Food,185.72,Swiggy order,UPI,False,Normal
+TXN-1126,2026-01-30,08:38,Food,384.08,Cafe coffee day,Debit Card,False,Normal
+TXN-1127,2026-01-30,09:15,Travel,116.0,Metro recharge,UPI,False,Normal
+TXN-1128,2026-01-30,10:48,Food,540.41,Swiggy order,UPI,False,Normal
+TXN-1129,2026-01-30,18:30,Travel,91.0,Uber ride,UPI,False,Normal
+TXN-1130,2026-01-31,08:48,Food,587.34,Organic veggies shop,Debit Card,False,Normal
+TXN-1131,2026-01-31,20:30,Entertainment,2992.0,PVR Movie tickets,UPI,False,Normal
+TXN-1132,2026-02-01,10:30,Rent,26171.0,Monthly house rent,Net Banking,False,Normal
+TXN-1133,2026-02-01,13:45,Travel,1290.0,Petrol pump,Debit Card,False,Normal
+TXN-1134,2026-02-01,15:22,Shopping,1967.0,Mall clothing,Debit Card,False,Normal
+TXN-1135,2026-02-01,17:46,Food,198.78,Local tea stall,UPI,False,Normal
+TXN-1136,2026-02-01,18:15,Miscellaneous,182.0,Emergency cash transfer,Cash,False,Normal
+TXN-1137,2026-02-01,18:30,Entertainment,1709.0,BookMyShow booking,Credit Card,False,Normal
+TXN-1138,2026-02-01,19:13,Food,855.52,Cafe coffee day,UPI,False,Normal
+TXN-1139,2026-02-02,09:15,Travel,86.0,Uber ride,UPI,False,Normal
+TXN-1140,2026-02-02,16:09,Food,714.82,Organic veggies shop,Debit Card,False,Normal
+TXN-1141,2026-02-02,18:30,Travel,216.0,Uber ride,UPI,False,Normal
+TXN-1142,2026-02-02,20:42,Food,508.26,Fine dining dinner,Cash,False,Normal
+TXN-1143,2026-02-03,09:15,Travel,150.0,Metro recharge,UPI,False,Normal
+TXN-1144,2026-02-03,10:07,Food,244.09,Fine dining dinner,UPI,False,Normal
+TXN-1145,2026-02-03,18:30,Travel,124.0,Uber ride,UPI,False,Normal
+TXN-1146,2026-02-04,09:15,Travel,205.0,Auto fare,UPI,False,Normal
+TXN-1147,2026-02-04,13:38,Food,273.21,Zomato order,Cash,False,Normal
+TXN-1148,2026-02-04,14:02,Food,182.41,Local tea stall,UPI,False,Normal
+TXN-1149,2026-02-04,18:30,Travel,137.0,Uber ride,UPI,False,Normal
+TXN-1150,2026-02-05,09:15,Travel,196.0,Uber ride,UPI,False,Normal
+TXN-1151,2026-02-05,10:12,Food,174.91,Swiggy order,UPI,False,Normal
+TXN-1152,2026-02-05,11:00,Subscriptions,2000.0,Gym membership,Debit Card,False,Normal
+TXN-1153,2026-02-05,18:30,Travel,213.0,Auto fare,UPI,False,Normal
+TXN-1154,2026-02-05,19:48,Food,110.29,Organic veggies shop,Credit Card,False,Normal
+TXN-1155,2026-02-06,09:15,Travel,128.0,Auto fare,UPI,False,Normal
+TXN-1156,2026-02-06,10:18,Food,1299.25,Grocery supermarket,Credit Card,False,Normal
+TXN-1157,2026-02-06,13:20,Food,1814.89,Grocery supermarket,UPI,False,Normal
+TXN-1158,2026-02-06,18:30,Travel,93.0,Metro recharge,UPI,False,Normal
+TXN-1159,2026-02-07,14:56,Food,1698.9,Grocery supermarket,Cash,False,Normal
+TXN-1160,2026-02-07,15:37,Food,527.15,Cafe coffee day,Credit Card,False,Normal
+TXN-1161,2026-02-07,20:07,Shopping,3545.0,Footwear store,Credit Card,False,Normal
+TXN-1162,2026-02-07,21:30,Entertainment,540.0,BookMyShow booking,UPI,False,Normal
+TXN-1163,2026-02-08,20:27,Food,343.09,Local tea stall,UPI,False,Normal
+TXN-1164,2026-02-08,21:30,Entertainment,2338.0,Bar and lounge,UPI,False,Normal
+TXN-1165,2026-02-08,22:16,Food,350.75,Local tea stall,UPI,False,Normal
+TXN-1166,2026-02-09,09:15,Travel,112.0,Auto fare,UPI,False,Normal
+TXN-1167,2026-02-09,18:30,Travel,197.0,Auto fare,UPI,False,Normal
+TXN-1168,2026-02-09,21:49,Food,360.71,McDonalds lunch,UPI,False,Normal
+TXN-1169,2026-02-10,08:33,Food,93.13,Swiggy order,UPI,False,Normal
+TXN-1170,2026-02-10,09:15,Travel,134.0,Uber ride,UPI,False,Normal
+TXN-1171,2026-02-10,14:15,Utilities,3352.0,Broadband internet,UPI,False,Normal
+TXN-1172,2026-02-10,16:21,Food,698.47,Organic veggies shop,Credit Card,False,Normal
+TXN-1173,2026-02-10,18:30,Travel,85.0,Uber ride,UPI,False,Normal
+TXN-1174,2026-02-11,08:50,Food,192.42,Zomato order,UPI,False,Normal
+TXN-1175,2026-02-11,09:15,Travel,192.0,Auto fare,UPI,False,Normal
+TXN-1176,2026-02-11,10:16,Food,176.55,Fine dining dinner,UPI,False,Normal
+TXN-1177,2026-02-11,14:36,Food,533.27,Swiggy order,Debit Card,False,Normal
+TXN-1178,2026-02-11,18:30,Travel,111.0,Auto fare,UPI,False,Normal
+TXN-1179,2026-02-11,18:38,Shopping,1049.0,Myntra shopping,Debit Card,False,Normal
+TXN-1180,2026-02-12,09:15,Travel,182.0,Auto fare,UPI,False,Normal
+TXN-1181,2026-02-12,13:43,Food,368.09,Local tea stall,Debit Card,False,Normal
+TXN-1182,2026-02-12,16:16,Food,130.36,Zomato order,UPI,False,Normal
+TXN-1183,2026-02-12,18:30,Travel,117.0,Auto fare,UPI,False,Normal
+TXN-1184,2026-02-12,22:36,Food,418.94,Swiggy order,Debit Card,False,Normal
+TXN-1185,2026-02-13,09:15,Travel,158.0,Uber ride,UPI,False,Normal
+TXN-1186,2026-02-13,09:51,Food,357.5,Zomato order,UPI,False,Normal
+TXN-1187,2026-02-13,18:30,Travel,109.0,Uber ride,UPI,False,Normal
+TXN-1188,2026-02-14,11:45,Travel,452.0,Petrol pump,Credit Card,False,Normal
+TXN-1189,2026-02-14,13:46,Shopping,1560.0,Amazon purchase,Credit Card,False,Normal
+TXN-1190,2026-02-14,15:16,Food,570.83,Zomato order,UPI,False,Normal
+TXN-1191,2026-02-15,08:00,Subscriptions,649.0,Netflix monthly,Credit Card,False,Normal
+TXN-1192,2026-02-15,08:05,Subscriptions,820.0,GitHub Copilot,Credit Card,False,Normal
+TXN-1193,2026-02-15,10:26,Food,837.81,Cafe coffee day,UPI,False,Normal
+TXN-1194,2026-02-15,11:39,Food,895.2,Local tea stall,UPI,False,Normal
+TXN-1195,2026-02-15,15:17,Shopping,5499.0,Decathlon sports,Credit Card,False,Normal
+TXN-1196,2026-02-15,22:30,Entertainment,2780.0,Concert tickets,Credit Card,False,Normal
+TXN-1197,2026-02-16,08:13,Food,220.22,Grocery supermarket,UPI,False,Normal
+TXN-1198,2026-02-16,09:15,Travel,160.0,Metro recharge,UPI,False,Normal
+TXN-1199,2026-02-16,15:29,Food,139.77,Local tea stall,UPI,False,Normal
+TXN-1200,2026-02-16,17:56,Food,309.65,Organic veggies shop,Credit Card,False,Normal
+TXN-1201,2026-02-16,18:30,Travel,105.0,Metro recharge,UPI,False,Normal
+TXN-1202,2026-02-16,19:30,Entertainment,1776.0,Spotify premium,Credit Card,False,Normal
+TXN-1203,2026-02-17,09:15,Travel,135.0,Metro recharge,UPI,False,Normal
+TXN-1204,2026-02-17,15:21,Food,174.27,Swiggy order,Debit Card,False,Normal
+TXN-1205,2026-02-17,18:30,Travel,194.0,Metro recharge,UPI,False,Normal
+TXN-1206,2026-02-17,21:23,Food,526.18,McDonalds lunch,UPI,False,Normal
+TXN-1207,2026-02-18,09:15,Travel,118.0,Auto fare,UPI,False,Normal
+TXN-1208,2026-02-18,18:30,Travel,96.0,Uber ride,UPI,False,Normal
+TXN-1209,2026-02-18,20:17,Food,287.6,McDonalds lunch,Credit Card,False,Normal
+TXN-1210,2026-02-18,22:24,Food,548.0,Organic veggies shop,UPI,False,Normal
+TXN-1211,2026-02-19,09:15,Travel,162.0,Auto fare,UPI,False,Normal
+TXN-1212,2026-02-19,09:46,Food,558.88,McDonalds lunch,UPI,False,Normal
+TXN-1213,2026-02-19,11:24,Food,477.82,Swiggy order,Debit Card,False,Normal
+TXN-1214,2026-02-19,18:30,Travel,121.0,Metro recharge,UPI,False,Normal
+TXN-1215,2026-02-19,20:17,Food,111.83,Zomato order,Credit Card,False,Normal
+TXN-1216,2026-02-20,08:52,Food,117.57,Local tea stall,UPI,False,Normal
+TXN-1217,2026-02-20,09:15,Travel,191.0,Uber ride,UPI,False,Normal
+TXN-1218,2026-02-20,15:58,Food,1587.17,Swiggy order,Credit Card,False,Normal
+TXN-1219,2026-02-20,17:15,Miscellaneous,292.0,Photocopy shop,UPI,False,Normal
+TXN-1220,2026-02-20,18:30,Travel,83.0,Uber ride,UPI,False,Normal
+TXN-1221,2026-02-20,22:30,Entertainment,2130.0,Bowling alley,UPI,False,Normal
+TXN-1222,2026-02-21,12:35,Food,3859.85,Grocery supermarket,Debit Card,False,Normal
+TXN-1223,2026-02-21,16:48,Shopping,3351.0,Electronics purchase,Debit Card,False,Normal
+TXN-1224,2026-02-21,20:45,Travel,403.0,Petrol pump,Credit Card,False,Normal
+TXN-1225,2026-02-22,10:45,Travel,489.0,Petrol pump,Credit Card,False,Normal
+TXN-1226,2026-02-22,17:50,Food,1292.97,Local tea stall,UPI,False,Normal
+TXN-1227,2026-02-22,17:53,Food,925.93,Swiggy order,UPI,False,Normal
+TXN-1228,2026-02-22,22:30,Entertainment,638.0,BookMyShow booking,Credit Card,False,Normal
+TXN-1229,2026-02-23,09:15,Travel,209.0,Uber ride,UPI,False,Normal
+TXN-1230,2026-02-23,10:32,Food,241.29,Zomato order,UPI,False,Normal
+TXN-1231,2026-02-23,12:22,Food,358.64,Zomato order,UPI,False,Normal
+TXN-1232,2026-02-23,18:30,Travel,163.0,Uber ride,UPI,False,Normal
+TXN-1233,2026-02-24,08:04,Food,701.46,McDonalds lunch,Cash,False,Normal
+TXN-1234,2026-02-24,09:15,Travel,157.0,Metro recharge,UPI,False,Normal
+TXN-1235,2026-02-24,15:37,Food,265.77,Grocery supermarket,UPI,False,Normal
+TXN-1236,2026-02-24,18:30,Travel,196.0,Metro recharge,UPI,False,Normal
+TXN-1237,2026-02-25,09:15,Travel,90.0,Metro recharge,UPI,False,Normal
+TXN-1238,2026-02-25,15:21,Food,97.25,Local tea stall,Debit Card,False,Normal
+TXN-1239,2026-02-25,18:30,Travel,184.0,Uber ride,UPI,False,Normal
+TXN-1240,2026-02-26,09:15,Travel,168.0,Metro recharge,UPI,False,Normal
+TXN-1241,2026-02-26,10:58,Food,431.56,Grocery supermarket,Cash,False,Normal
+TXN-1242,2026-02-26,18:30,Travel,121.0,Uber ride,UPI,False,Normal
+TXN-1243,2026-02-27,08:24,Food,233.67,Cafe coffee day,UPI,False,Normal
+TXN-1244,2026-02-27,09:15,Travel,132.0,Metro recharge,UPI,False,Normal
+TXN-1245,2026-02-27,10:37,Food,351.62,McDonalds lunch,UPI,False,Normal
+TXN-1246,2026-02-27,18:30,Travel,183.0,Metro recharge,UPI,False,Normal
+TXN-1247,2026-02-28,10:07,Food,889.45,McDonalds lunch,UPI,False,Normal
+TXN-1248,2026-02-28,15:45,Travel,1420.0,Petrol pump,Debit Card,False,Normal
+TXN-1249,2026-02-28,17:32,Shopping,6173.0,Myntra shopping,Credit Card,False,Normal
+TXN-1250,2026-02-28,22:28,Food,574.94,Organic veggies shop,Debit Card,False,Normal
+TXN-1251,2026-03-01,10:30,Rent,23865.0,PG accommodation rent,Net Banking,False,Normal
+TXN-1252,2026-03-01,12:26,Shopping,894.0,Decathlon sports,Debit Card,False,Normal
+TXN-1253,2026-03-01,13:12,Food,217.86,Zomato order,Debit Card,False,Normal
+TXN-1254,2026-03-01,15:51,Food,462.98,Zomato order,Debit Card,False,Normal
+TXN-1255,2026-03-02,09:15,Travel,186.0,Uber ride,UPI,False,Normal
+TXN-1256,2026-03-02,11:10,Food,1198.6,Fine dining dinner,UPI,False,Normal
+TXN-1257,2026-03-02,13:07,Food,272.83,Zomato order,UPI,False,Normal
+TXN-1258,2026-03-02,18:30,Travel,219.0,Auto fare,UPI,False,Normal
+TXN-1259,2026-03-03,09:15,Travel,185.0,Uber ride,UPI,False,Normal
+TXN-1260,2026-03-03,11:04,Food,975.11,Grocery supermarket,Debit Card,False,Normal
+TXN-1261,2026-03-03,15:42,Food,1021.5,Organic veggies shop,Credit Card,False,Normal
+TXN-1262,2026-03-03,18:30,Travel,171.0,Auto fare,UPI,False,Normal
+TXN-1263,2026-03-03,19:30,Entertainment,1930.0,PVR Movie tickets,Credit Card,False,Normal
+TXN-1264,2026-03-04,08:53,Food,336.04,Swiggy order,Credit Card,False,Normal
+TXN-1265,2026-03-04,09:15,Travel,132.0,Auto fare,UPI,False,Normal
+TXN-1266,2026-03-04,17:45,Food,152.17,Swiggy order,Debit Card,False,Normal
+TXN-1267,2026-03-04,18:30,Travel,216.0,Uber ride,UPI,False,Normal
+TXN-1268,2026-03-05,09:15,Travel,214.0,Uber ride,UPI,False,Normal
+TXN-1269,2026-03-05,11:00,Subscriptions,2000.0,Gym membership,Debit Card,False,Normal
+TXN-1270,2026-03-05,11:24,Food,24500.0,Organic Groceries Bulk (Actually Rent),Cash,True,Contextual (High Category Amount)
+TXN-1271,2026-03-05,18:30,Travel,170.0,Auto fare,UPI,False,Normal
+TXN-1272,2026-03-06,09:15,Travel,167.0,Auto fare,UPI,False,Normal
+TXN-1273,2026-03-06,13:15,Miscellaneous,98.0,Courier charge,Cash,False,Normal
+TXN-1274,2026-03-06,15:24,Food,321.46,Local tea stall,UPI,False,Normal
+TXN-1275,2026-03-06,18:30,Travel,108.0,Auto fare,UPI,False,Normal
+TXN-1276,2026-03-07,11:40,Food,245.4,McDonalds lunch,UPI,False,Normal
+TXN-1277,2026-03-08,14:50,Food,292.43,Fine dining dinner,Debit Card,False,Normal
+TXN-1278,2026-03-08,18:18,Shopping,2865.0,Mall clothing,Credit Card,False,Normal
+TXN-1279,2026-03-09,08:49,Food,320.52,Local tea stall,Debit Card,False,Normal
+TXN-1280,2026-03-09,09:15,Travel,210.0,Uber ride,UPI,False,Normal
+TXN-1281,2026-03-09,11:00,Food,222.45,Fine dining dinner,UPI,False,Normal
+TXN-1282,2026-03-09,18:30,Travel,111.0,Metro recharge,UPI,False,Normal
+TXN-1283,2026-03-10,09:06,Food,456.48,Cafe coffee day,UPI,False,Normal
+TXN-1284,2026-03-10,09:15,Travel,146.0,Uber ride,UPI,False,Normal
+TXN-1285,2026-03-10,14:02,Food,171.97,Organic veggies shop,Credit Card,False,Normal
+TXN-1286,2026-03-10,14:15,Utilities,4634.0,Mobile recharge,Net Banking,False,Normal
+TXN-1287,2026-03-10,18:30,Travel,130.0,Uber ride,UPI,False,Normal
+TXN-1288,2026-03-10,20:07,Food,118.48,Fine dining dinner,Debit Card,False,Normal
+TXN-1289,2026-03-11,09:15,Travel,134.0,Uber ride,UPI,False,Normal
+TXN-1290,2026-03-11,11:51,Food,466.01,Swiggy order,UPI,False,Normal
+TXN-1291,2026-03-11,18:30,Travel,86.0,Auto fare,UPI,False,Normal
+TXN-1292,2026-03-11,21:31,Food,757.54,Organic veggies shop,Debit Card,False,Normal
+TXN-1293,2026-03-12,09:15,Travel,208.0,Auto fare,UPI,False,Normal
+TXN-1294,2026-03-12,10:35,Food,440.43,Local tea stall,Debit Card,False,Normal
+TXN-1295,2026-03-12,18:30,Travel,126.0,Metro recharge,UPI,False,Normal
+TXN-1296,2026-03-13,09:15,Travel,165.0,Uber ride,UPI,False,Normal
+TXN-1297,2026-03-13,14:11,Food,701.54,Grocery supermarket,UPI,False,Normal
+TXN-1298,2026-03-13,18:30,Travel,187.0,Uber ride,UPI,False,Normal
+TXN-1299,2026-03-13,20:29,Shopping,3479.0,Mall clothing,UPI,False,Normal
+TXN-1300,2026-03-13,21:08,Food,280.52,Fine dining dinner,UPI,False,Normal
+TXN-1301,2026-03-14,08:13,Food,996.76,Cafe coffee day,Credit Card,False,Normal
+TXN-1302,2026-03-14,16:38,Food,298.94,Grocery supermarket,Credit Card,False,Normal
+TXN-1303,2026-03-14,19:45,Travel,841.0,Petrol pump,Credit Card,False,Normal
+TXN-1304,2026-03-15,08:00,Subscriptions,649.0,Netflix monthly,Credit Card,False,Normal
+TXN-1305,2026-03-15,08:05,Subscriptions,820.0,GitHub Copilot,Credit Card,False,Normal
+TXN-1306,2026-03-15,08:36,Food,807.95,Zomato order,Debit Card,False,Normal
+TXN-1307,2026-03-15,12:41,Food,685.32,Cafe coffee day,UPI,False,Normal
+TXN-1308,2026-03-15,14:52,Food,150.97,Cafe coffee day,UPI,False,Normal
+TXN-1309,2026-03-15,15:45,Travel,1130.0,Petrol pump,UPI,False,Normal
+TXN-1310,2026-03-15,19:52,Shopping,1254.0,Amazon purchase,Debit Card,False,Normal
+TXN-1311,2026-03-16,09:15,Travel,90.0,Uber ride,UPI,False,Normal
+TXN-1312,2026-03-16,10:52,Food,403.47,Cafe coffee day,UPI,False,Normal
+TXN-1313,2026-03-16,18:30,Travel,119.0,Uber ride,UPI,False,Normal
+TXN-1314,2026-03-16,21:01,Food,143.65,Grocery supermarket,Debit Card,False,Normal
+TXN-1315,2026-03-17,09:15,Travel,160.0,Metro recharge,UPI,False,Normal
+TXN-1316,2026-03-17,13:04,Food,311.41,Cafe coffee day,UPI,False,Normal
+TXN-1317,2026-03-17,13:33,Food,256.84,Grocery supermarket,Cash,False,Normal
+TXN-1318,2026-03-17,18:30,Travel,188.0,Auto fare,UPI,False,Normal
+TXN-1319,2026-03-18,09:15,Travel,187.0,Uber ride,UPI,False,Normal
+TXN-1320,2026-03-18,15:16,Food,266.33,Local tea stall,Debit Card,False,Normal
+TXN-1321,2026-03-18,15:41,Food,295.46,Fine dining dinner,UPI,False,Normal
+TXN-1322,2026-03-18,18:30,Travel,181.0,Auto fare,UPI,False,Normal
+TXN-1323,2026-03-19,09:15,Travel,197.0,Uber ride,UPI,False,Normal
+TXN-1324,2026-03-19,15:30,Food,654.98,Cafe coffee day,Credit Card,False,Normal
+TXN-1325,2026-03-19,18:30,Travel,104.0,Uber ride,UPI,False,Normal
+TXN-1326,2026-03-19,20:16,Food,1130.17,Cafe coffee day,UPI,False,Normal
+TXN-1327,2026-03-19,22:11,Food,353.23,Organic veggies shop,Debit Card,False,Normal
+TXN-1328,2026-03-20,09:15,Travel,105.0,Metro recharge,UPI,False,Normal
+TXN-1329,2026-03-20,17:46,Food,95.81,McDonalds lunch,Credit Card,False,Normal
+TXN-1330,2026-03-20,18:30,Travel,165.0,Uber ride,UPI,False,Normal
+TXN-1331,2026-03-20,21:30,Entertainment,636.0,PVR Movie tickets,UPI,False,Normal
+TXN-1332,2026-03-21,18:22,Food,1143.44,Grocery supermarket,Debit Card,False,Normal
+TXN-1333,2026-03-21,20:30,Entertainment,2735.0,Gaming zone,Credit Card,False,Normal
+TXN-1334,2026-03-21,20:38,Shopping,6192.0,Decathlon sports,Debit Card,False,Normal
+TXN-1335,2026-03-22,11:45,Travel,710.0,Petrol pump,Debit Card,False,Normal
+TXN-1336,2026-03-22,12:29,Shopping,5146.0,Amazon purchase,UPI,False,Normal
+TXN-1337,2026-03-22,13:24,Food,987.48,Zomato order,Credit Card,False,Normal
+TXN-1338,2026-03-22,14:14,Food,1170.6,McDonalds lunch,Credit Card,False,Normal
+TXN-1339,2026-03-22,18:39,Food,510.45,Organic veggies shop,UPI,False,Normal
+TXN-1340,2026-03-23,09:15,Travel,200.0,Metro recharge,UPI,False,Normal
+TXN-1341,2026-03-23,14:45,Food,231.16,Grocery supermarket,Debit Card,False,Normal
+TXN-1342,2026-03-23,17:19,Shopping,5284.0,Footwear store,Debit Card,False,Normal
+TXN-1343,2026-03-23,18:30,Travel,89.0,Auto fare,UPI,False,Normal
+TXN-1344,2026-03-23,20:52,Food,308.73,Zomato order,Credit Card,False,Normal
+TXN-1345,2026-03-23,21:30,Entertainment,1665.0,Spotify premium,UPI,False,Normal
+TXN-1346,2026-03-24,09:15,Travel,140.0,Metro recharge,UPI,False,Normal
+TXN-1347,2026-03-24,09:36,Food,95.05,Grocery supermarket,UPI,False,Normal
+TXN-1348,2026-03-24,15:03,Food,166.18,Cafe coffee day,Cash,False,Normal
+TXN-1349,2026-03-24,18:30,Travel,203.0,Uber ride,UPI,False,Normal
+TXN-1350,2026-03-24,21:14,Food,275.38,Zomato order,UPI,False,Normal
+TXN-1351,2026-03-25,09:15,Travel,196.0,Auto fare,UPI,False,Normal
+TXN-1352,2026-03-25,18:07,Food,1081.0,Local tea stall,Credit Card,False,Normal
+TXN-1353,2026-03-25,18:30,Travel,189.0,Uber ride,UPI,False,Normal
+TXN-1354,2026-03-25,20:33,Food,143.97,Fine dining dinner,Cash,False,Normal
+TXN-1355,2026-03-26,09:15,Travel,126.0,Metro recharge,UPI,False,Normal
+TXN-1356,2026-03-26,10:55,Food,230.84,Swiggy order,UPI,False,Normal
+TXN-1357,2026-03-26,18:30,Travel,88.0,Auto fare,UPI,False,Normal
+TXN-1358,2026-03-27,09:15,Travel,168.0,Uber ride,UPI,False,Normal
+TXN-1359,2026-03-27,09:17,Food,496.78,McDonalds lunch,UPI,False,Normal
+TXN-1360,2026-03-27,10:37,Food,421.37,Grocery supermarket,Debit Card,False,Normal
+TXN-1361,2026-03-27,18:30,Travel,152.0,Uber ride,UPI,False,Normal
+TXN-1362,2026-03-28,09:11,Food,166.72,McDonalds lunch,UPI,False,Normal
+TXN-1363,2026-03-28,16:07,Shopping,6170.0,Myntra shopping,Debit Card,False,Normal
+TXN-1364,2026-03-28,18:27,Food,551.96,Grocery supermarket,UPI,False,Normal
+TXN-1365,2026-03-28,20:45,Travel,1354.0,Petrol pump,Debit Card,False,Normal
+TXN-1366,2026-03-28,22:30,Entertainment,536.0,Bar and lounge,UPI,False,Normal
+TXN-1367,2026-03-29,12:12,Food,1344.28,McDonalds lunch,UPI,False,Normal
+TXN-1368,2026-03-29,17:45,Travel,615.0,Petrol pump,Credit Card,False,Normal
+TXN-1369,2026-03-29,21:28,Food,1637.06,Local tea stall,Credit Card,False,Normal
+TXN-1370,2026-03-30,09:15,Travel,110.0,Uber ride,UPI,False,Normal
+TXN-1371,2026-03-30,14:04,Food,824.64,McDonalds lunch,Debit Card,False,Normal
+TXN-1372,2026-03-30,15:29,Shopping,2374.0,Myntra shopping,Credit Card,False,Normal
+TXN-1373,2026-03-30,16:12,Food,714.93,Grocery supermarket,Credit Card,False,Normal
+TXN-1374,2026-03-30,17:35,Food,417.38,Swiggy order,Debit Card,False,Normal
+TXN-1375,2026-03-30,18:30,Travel,102.0,Metro recharge,UPI,False,Normal
+TXN-1376,2026-03-31,08:40,Food,429.71,Organic veggies shop,UPI,False,Normal
+TXN-1377,2026-03-31,09:15,Travel,167.0,Metro recharge,UPI,False,Normal
+TXN-1378,2026-03-31,14:01,Food,198.41,Local tea stall,Credit Card,False,Normal
+TXN-1379,2026-03-31,18:30,Travel,188.0,Metro recharge,UPI,False,Normal
+TXN-1380,2026-04-01,09:15,Travel,147.0,Metro recharge,UPI,False,Normal
+TXN-1381,2026-04-01,09:27,Food,430.48,Zomato order,Cash,False,Normal
+TXN-1382,2026-04-01,10:30,Rent,26681.0,Monthly house rent,Net Banking,False,Normal
+TXN-1383,2026-04-01,18:30,Travel,96.0,Metro recharge,UPI,False,Normal
+TXN-1384,2026-04-01,20:21,Food,1048.89,Local tea stall,Credit Card,False,Normal
+TXN-1385,2026-04-02,09:15,Travel,108.0,Uber ride,UPI,False,Normal
+TXN-1386,2026-04-02,15:58,Food,749.67,Cafe coffee day,Cash,False,Normal
+TXN-1387,2026-04-02,17:30,Entertainment,2626.0,Gaming zone,UPI,False,Normal
+TXN-1388,2026-04-02,18:30,Travel,204.0,Metro recharge,UPI,False,Normal
+TXN-1389,2026-04-03,09:15,Travel,94.0,Uber ride,UPI,False,Normal
+TXN-1390,2026-04-03,11:16,Food,117.73,Zomato order,Debit Card,False,Normal
+TXN-1391,2026-04-03,14:25,Food,140.58,Fine dining dinner,UPI,False,Normal
+TXN-1392,2026-04-03,18:30,Travel,198.0,Metro recharge,UPI,False,Normal
+TXN-1393,2026-04-04,03:14,Shopping,18500.0,Amazon Electronics Order (Night),Credit Card,True,Contextual (Unusual Time)
+TXN-1394,2026-04-04,11:21,Food,232.7,Grocery supermarket,Debit Card,False,Normal
+TXN-1395,2026-04-04,14:45,Travel,483.0,Petrol pump,Debit Card,False,Normal
+TXN-1396,2026-04-04,21:43,Food,164.04,Cafe coffee day,Debit Card,False,Normal
+TXN-1397,2026-04-04,22:30,Entertainment,2480.0,Bowling alley,UPI,False,Normal
+TXN-1398,2026-04-05,11:00,Subscriptions,2000.0,Gym membership,Debit Card,False,Normal
+TXN-1399,2026-04-05,15:11,Food,665.17,Fine dining dinner,UPI,False,Normal
+TXN-1400,2026-04-05,16:45,Travel,786.0,Petrol pump,UPI,False,Normal
+TXN-1401,2026-04-05,18:07,Food,253.28,Fine dining dinner,UPI,False,Normal
+TXN-1402,2026-04-05,20:30,Entertainment,877.0,Bowling alley,Credit Card,False,Normal
+TXN-1403,2026-04-05,20:52,Food,249.1,McDonalds lunch,UPI,False,Normal
+TXN-1404,2026-04-06,09:15,Travel,142.0,Metro recharge,UPI,False,Normal
+TXN-1405,2026-04-06,16:29,Food,123.67,McDonalds lunch,UPI,False,Normal
+TXN-1406,2026-04-06,18:30,Travel,196.0,Uber ride,UPI,False,Normal
+TXN-1407,2026-04-06,19:19,Food,276.93,Local tea stall,UPI,False,Normal
+TXN-1408,2026-04-07,09:15,Travel,174.0,Uber ride,UPI,False,Normal
+TXN-1409,2026-04-07,12:17,Food,479.3,McDonalds lunch,UPI,False,Normal
+TXN-1410,2026-04-07,18:30,Travel,111.0,Auto fare,UPI,False,Normal
+TXN-1411,2026-04-08,09:15,Travel,176.0,Uber ride,UPI,False,Normal
+TXN-1412,2026-04-08,13:21,Food,162.66,McDonalds lunch,UPI,False,Normal
+TXN-1413,2026-04-08,18:21,Food,564.03,Local tea stall,UPI,False,Normal
+TXN-1414,2026-04-08,18:30,Travel,81.0,Auto fare,UPI,False,Normal
+TXN-1415,2026-04-08,19:56,Food,376.13,Fine dining dinner,UPI,False,Normal
+TXN-1416,2026-04-09,09:15,Travel,140.0,Auto fare,UPI,False,Normal
+TXN-1417,2026-04-09,16:08,Shopping,3070.0,Footwear store,Debit Card,False,Normal
+TXN-1418,2026-04-09,17:21,Food,216.06,Fine dining dinner,Cash,False,Normal
+TXN-1419,2026-04-09,17:45,Food,493.54,Fine dining dinner,Debit Card,False,Normal
+TXN-1420,2026-04-09,17:54,Food,468.44,Swiggy order,Cash,False,Normal
+TXN-1421,2026-04-09,18:30,Travel,202.0,Metro recharge,UPI,False,Normal
+TXN-1422,2026-04-10,09:15,Travel,206.0,Auto fare,UPI,False,Normal
+TXN-1423,2026-04-10,11:15,Food,357.61,McDonalds lunch,Debit Card,False,Normal
+TXN-1424,2026-04-10,11:46,Food,670.26,Fine dining dinner,UPI,False,Normal
+TXN-1425,2026-04-10,14:15,Utilities,4213.0,Broadband internet,UPI,False,Normal
+TXN-1426,2026-04-10,18:30,Travel,82.0,Metro recharge,UPI,False,Normal
+TXN-1427,2026-04-10,20:13,Shopping,5866.0,Footwear store,Debit Card,False,Normal
+TXN-1428,2026-04-11,10:57,Food,395.38,Grocery supermarket,UPI,False,Normal
+TXN-1429,2026-04-11,16:17,Shopping,1461.0,Electronics purchase,Credit Card,False,Normal
+TXN-1430,2026-04-11,20:07,Food,1438.28,Local tea stall,UPI,False,Normal
+TXN-1431,2026-04-12,10:34,Food,300.98,McDonalds lunch,UPI,False,Normal
+TXN-1432,2026-04-12,21:30,Entertainment,658.0,Bar and lounge,Credit Card,False,Normal
+TXN-1433,2026-04-13,09:15,Travel,145.0,Metro recharge,UPI,False,Normal
+TXN-1434,2026-04-13,12:03,Food,545.27,Cafe coffee day,Debit Card,False,Normal
+TXN-1435,2026-04-13,16:35,Food,90.44,Zomato order,UPI,False,Normal
+TXN-1436,2026-04-13,18:30,Travel,158.0,Metro recharge,UPI,False,Normal
+TXN-1437,2026-04-13,19:23,Food,354.31,McDonalds lunch,Credit Card,False,Normal
+TXN-1438,2026-04-14,09:15,Travel,179.0,Auto fare,UPI,False,Normal
+TXN-1439,2026-04-14,12:14,Food,174.12,McDonalds lunch,Debit Card,False,Normal
+TXN-1440,2026-04-14,13:11,Food,249.49,Local tea stall,UPI,False,Normal
+TXN-1441,2026-04-14,18:30,Travel,166.0,Auto fare,UPI,False,Normal
+TXN-1442,2026-04-15,08:00,Subscriptions,649.0,Netflix monthly,Credit Card,False,Normal
+TXN-1443,2026-04-15,08:05,Subscriptions,820.0,GitHub Copilot,Credit Card,False,Normal
+TXN-1444,2026-04-15,09:15,Travel,163.0,Metro recharge,UPI,False,Normal
+TXN-1445,2026-04-15,11:58,Shopping,4728.0,Decathlon sports,UPI,False,Normal
+TXN-1446,2026-04-15,13:44,Food,281.17,Fine dining dinner,UPI,False,Normal
+TXN-1447,2026-04-15,18:30,Travel,209.0,Metro recharge,UPI,False,Normal
+TXN-1448,2026-04-15,20:46,Food,394.56,Organic veggies shop,Credit Card,False,Normal
+TXN-1449,2026-04-16,09:15,Travel,93.0,Auto fare,UPI,False,Normal
+TXN-1450,2026-04-16,15:11,Food,129.09,Local tea stall,Cash,False,Normal
+TXN-1451,2026-04-16,18:30,Travel,159.0,Uber ride,UPI,False,Normal
+TXN-1452,2026-04-16,22:30,Food,174.24,Organic veggies shop,UPI,False,Normal
+TXN-1453,2026-04-17,09:15,Travel,128.0,Auto fare,UPI,False,Normal
+TXN-1454,2026-04-17,11:07,Food,416.03,Swiggy order,Debit Card,False,Normal
+TXN-1455,2026-04-17,13:19,Food,246.95,Cafe coffee day,Credit Card,False,Normal
+TXN-1456,2026-04-17,18:30,Travel,199.0,Auto fare,UPI,False,Normal
+TXN-1457,2026-04-18,15:58,Shopping,6080.0,Gift store,Debit Card,False,Normal
+TXN-1458,2026-04-18,18:30,Entertainment,775.0,BookMyShow booking,Credit Card,False,Normal
+TXN-1459,2026-04-18,20:19,Food,342.05,Fine dining dinner,UPI,False,Normal
+TXN-1460,2026-04-18,22:36,Food,1881.78,Swiggy order,UPI,False,Normal
+TXN-1461,2026-04-19,12:41,Shopping,1691.0,Myntra shopping,Debit Card,False,Normal
+TXN-1462,2026-04-19,14:30,Food,328.8,Local tea stall,Credit Card,False,Normal
+TXN-1463,2026-04-19,14:43,Food,622.68,Local tea stall,UPI,False,Normal
+TXN-1464,2026-04-19,18:33,Food,389.87,Cafe coffee day,Cash,False,Normal
+TXN-1465,2026-04-20,08:54,Food,1426.04,Zomato order,UPI,False,Normal
+TXN-1466,2026-04-20,09:15,Travel,193.0,Uber ride,UPI,False,Normal
+TXN-1467,2026-04-20,13:04,Food,1237.19,Zomato order,UPI,False,Normal
+TXN-1468,2026-04-20,16:15,Miscellaneous,394.0,Emergency cash transfer,Cash,False,Normal
+TXN-1469,2026-04-20,18:30,Travel,105.0,Metro recharge,UPI,False,Normal
+TXN-1470,2026-04-21,08:00,Food,165.03,Organic veggies shop,Credit Card,False,Normal
+TXN-1471,2026-04-21,09:15,Travel,142.0,Auto fare,UPI,False,Normal
+TXN-1472,2026-04-21,12:47,Food,448.67,McDonalds lunch,UPI,False,Normal
+TXN-1473,2026-04-21,18:30,Travel,152.0,Auto fare,UPI,False,Normal
+TXN-1474,2026-04-22,09:15,Travel,181.0,Auto fare,UPI,False,Normal
+TXN-1475,2026-04-22,18:30,Travel,211.0,Auto fare,UPI,False,Normal
+TXN-1476,2026-04-22,22:40,Food,120.44,Local tea stall,Credit Card,False,Normal
+TXN-1477,2026-04-23,09:15,Travel,155.0,Metro recharge,UPI,False,Normal
+TXN-1478,2026-04-23,10:44,Food,675.99,McDonalds lunch,UPI,False,Normal
+TXN-1479,2026-04-23,13:06,Food,82.02,Organic veggies shop,UPI,False,Normal
+TXN-1480,2026-04-23,18:30,Travel,139.0,Uber ride,UPI,False,Normal
+TXN-1481,2026-04-24,09:15,Travel,164.0,Uber ride,UPI,False,Normal
+TXN-1482,2026-04-24,13:25,Food,389.56,Grocery supermarket,UPI,False,Normal
+TXN-1483,2026-04-24,18:30,Travel,105.0,Metro recharge,UPI,False,Normal
+TXN-1484,2026-04-24,21:09,Food,578.54,Zomato order,Credit Card,False,Normal
+TXN-1485,2026-04-25,14:05,Food,1009.54,Organic veggies shop,Debit Card,False,Normal
+TXN-1486,2026-04-25,14:45,Travel,806.0,Petrol pump,Debit Card,False,Normal
+TXN-1487,2026-04-25,15:14,Shopping,1514.0,Footwear store,Credit Card,False,Normal
+TXN-1488,2026-04-25,16:11,Food,245.64,Local tea stall,Credit Card,False,Normal
+TXN-1489,2026-04-25,21:30,Entertainment,969.0,Spotify premium,Credit Card,False,Normal
+TXN-1490,2026-04-25,22:43,Food,551.98,Grocery supermarket,UPI,False,Normal
+TXN-1491,2026-04-26,11:47,Food,610.46,Organic veggies shop,Credit Card,False,Normal
+TXN-1492,2026-04-26,12:45,Travel,505.0,Petrol pump,Debit Card,False,Normal
+TXN-1493,2026-04-27,09:15,Travel,135.0,Metro recharge,UPI,False,Normal
+TXN-1494,2026-04-27,16:29,Food,149.95,Organic veggies shop,Credit Card,False,Normal
+TXN-1495,2026-04-27,17:38,Food,340.67,Fine dining dinner,Debit Card,False,Normal
+TXN-1496,2026-04-27,18:30,Travel,121.0,Auto fare,UPI,False,Normal
+TXN-1497,2026-04-28,09:15,Travel,201.0,Auto fare,UPI,False,Normal
+TXN-1498,2026-04-28,18:30,Travel,200.0,Metro recharge,UPI,False,Normal
+TXN-1499,2026-04-28,19:08,Food,632.52,Grocery supermarket,Credit Card,False,Normal
+TXN-1500,2026-04-28,19:55,Food,341.66,McDonalds lunch,UPI,False,Normal
+TXN-1501,2026-04-28,20:54,Food,435.62,Organic veggies shop,Credit Card,False,Normal
+TXN-1502,2026-04-29,09:15,Travel,148.0,Uber ride,UPI,False,Normal
+TXN-1503,2026-04-29,12:03,Food,192.46,Organic veggies shop,Debit Card,False,Normal
+TXN-1504,2026-04-29,18:30,Travel,128.0,Auto fare,UPI,False,Normal
+TXN-1505,2026-04-29,19:38,Food,465.44,Cafe coffee day,UPI,False,Normal
+TXN-1506,2026-04-30,09:15,Travel,90.0,Auto fare,UPI,False,Normal
+TXN-1507,2026-04-30,12:14,Food,171.59,Cafe coffee day,UPI,False,Normal
+TXN-1508,2026-04-30,17:15,Miscellaneous,369.0,Photocopy shop,UPI,False,Normal
+TXN-1509,2026-04-30,18:30,Travel,217.0,Metro recharge,UPI,False,Normal
+TXN-1510,2026-05-01,09:02,Food,284.64,Cafe coffee day,UPI,False,Normal
+TXN-1511,2026-05-01,09:15,Travel,125.0,Metro recharge,UPI,False,Normal
+TXN-1512,2026-05-01,10:30,Rent,27922.0,PG accommodation rent,Net Banking,False,Normal
+TXN-1513,2026-05-01,16:48,Food,85.58,Local tea stall,UPI,False,Normal
+TXN-1514,2026-05-01,18:30,Travel,98.0,Metro recharge,UPI,False,Normal
+TXN-1515,2026-05-02,10:45,Travel,1227.0,Petrol pump,Debit Card,False,Normal
+TXN-1516,2026-05-02,11:39,Food,796.97,Fine dining dinner,Credit Card,False,Normal
+TXN-1517,2026-05-02,15:43,Shopping,4410.0,Myntra shopping,Debit Card,False,Normal
+TXN-1518,2026-05-02,16:07,Food,432.05,Swiggy order,UPI,False,Normal
+TXN-1519,2026-05-02,18:30,Entertainment,566.0,Spotify premium,UPI,False,Normal
+TXN-1520,2026-05-03,09:37,Food,658.05,Local tea stall,Debit Card,False,Normal
+TXN-1521,2026-05-03,10:21,Food,841.48,Grocery supermarket,Cash,False,Normal
+TXN-1522,2026-05-03,14:04,Shopping,2668.0,Electronics purchase,Debit Card,False,Normal
+TXN-1523,2026-05-03,17:45,Travel,1061.0,Petrol pump,Debit Card,False,Normal
+TXN-1524,2026-05-04,09:15,Travel,102.0,Auto fare,UPI,False,Normal
+TXN-1525,2026-05-04,18:30,Travel,171.0,Metro recharge,UPI,False,Normal
+TXN-1526,2026-05-04,19:07,Food,635.43,Fine dining dinner,Cash,False,Normal
+TXN-1527,2026-05-04,20:30,Entertainment,1771.0,Concert tickets,Credit Card,False,Normal
+TXN-1528,2026-05-04,21:56,Food,683.71,McDonalds lunch,UPI,False,Normal
+TXN-1529,2026-05-05,09:15,Travel,193.0,Auto fare,UPI,False,Normal
+TXN-1530,2026-05-05,11:00,Subscriptions,2000.0,Gym membership,Debit Card,False,Normal
+TXN-1531,2026-05-05,12:19,Food,421.97,Local tea stall,UPI,False,Normal
+TXN-1532,2026-05-05,13:51,Food,511.74,McDonalds lunch,UPI,False,Normal
+TXN-1533,2026-05-05,14:31,Food,127.82,McDonalds lunch,Debit Card,False,Normal
+TXN-1534,2026-05-05,18:30,Travel,145.0,Auto fare,UPI,False,Normal
+TXN-1535,2026-05-06,09:15,Travel,165.0,Metro recharge,UPI,False,Normal
+TXN-1536,2026-05-06,09:54,Food,141.76,McDonalds lunch,Debit Card,False,Normal
+TXN-1537,2026-05-06,10:51,Food,194.83,Zomato order,Cash,False,Normal
+TXN-1538,2026-05-06,18:30,Travel,139.0,Uber ride,UPI,False,Normal
+TXN-1539,2026-05-07,09:15,Travel,213.0,Metro recharge,UPI,False,Normal
+TXN-1540,2026-05-07,09:44,Food,247.66,Fine dining dinner,Debit Card,False,Normal
+TXN-1541,2026-05-07,18:30,Travel,146.0,Metro recharge,UPI,False,Normal
+TXN-1542,2026-05-08,09:15,Travel,104.0,Metro recharge,UPI,False,Normal
+TXN-1543,2026-05-08,09:26,Food,495.55,McDonalds lunch,UPI,False,Normal
+TXN-1544,2026-05-08,11:17,Food,438.52,Local tea stall,Debit Card,False,Normal
+TXN-1545,2026-05-08,18:30,Travel,133.0,Uber ride,UPI,False,Normal
+TXN-1546,2026-05-09,09:03,Food,235.49,Organic veggies shop,Cash,False,Normal
+TXN-1547,2026-05-09,13:45,Travel,1388.0,Petrol pump,Debit Card,False,Normal
+TXN-1548,2026-05-09,16:12,Food,432.62,McDonalds lunch,UPI,False,Normal
+TXN-1549,2026-05-09,16:31,Shopping,2684.0,Electronics purchase,Credit Card,False,Normal
+TXN-1550,2026-05-09,21:51,Food,583.92,Cafe coffee day,UPI,False,Normal
+TXN-1551,2026-05-10,10:33,Food,531.96,Grocery supermarket,UPI,False,Normal
+TXN-1552,2026-05-10,14:15,Utilities,4834.0,Broadband internet,UPI,False,Normal
+TXN-1553,2026-05-10,17:45,Travel,856.0,Petrol pump,Credit Card,False,Normal
+TXN-1554,2026-05-10,19:30,Entertainment,2810.0,Bowling alley,Credit Card,False,Normal
+TXN-1555,2026-05-10,19:34,Shopping,5044.0,Myntra shopping,Credit Card,False,Normal
+TXN-1556,2026-05-11,09:15,Travel,182.0,Auto fare,UPI,False,Normal
+TXN-1557,2026-05-11,11:03,Food,2079.51,McDonalds lunch,Debit Card,False,Normal
+TXN-1558,2026-05-11,18:30,Travel,203.0,Auto fare,UPI,False,Normal
+TXN-1559,2026-05-12,09:15,Travel,93.0,Auto fare,UPI,False,Normal
+TXN-1560,2026-05-12,18:30,Travel,165.0,Metro recharge,UPI,False,Normal
+TXN-1561,2026-05-12,20:34,Food,240.47,Swiggy order,UPI,False,Normal
+TXN-1562,2026-05-12,22:36,Food,841.9,Zomato order,UPI,False,Normal
+TXN-1563,2026-05-13,09:15,Travel,161.0,Uber ride,UPI,False,Normal
+TXN-1564,2026-05-13,13:14,Food,385.42,Grocery supermarket,Credit Card,False,Normal
+TXN-1565,2026-05-13,15:38,Food,417.69,Organic veggies shop,UPI,False,Normal
+TXN-1566,2026-05-13,18:30,Travel,218.0,Uber ride,UPI,False,Normal
+TXN-1567,2026-05-14,09:15,Travel,121.0,Metro recharge,UPI,False,Normal
+TXN-1568,2026-05-14,11:33,Food,217.4,Cafe coffee day,Debit Card,False,Normal
+TXN-1569,2026-05-14,15:34,Food,245.0,McDonalds lunch,UPI,False,Normal
+TXN-1570,2026-05-14,18:30,Travel,100.0,Uber ride,UPI,False,Normal
+TXN-1571,2026-05-15,08:00,Subscriptions,649.0,Netflix monthly,Credit Card,False,Normal
+TXN-1572,2026-05-15,08:05,Subscriptions,820.0,GitHub Copilot,Credit Card,False,Normal
+TXN-1573,2026-05-15,08:09,Food,1012.34,Fine dining dinner,UPI,False,Normal
+TXN-1574,2026-05-15,09:15,Travel,100.0,Metro recharge,UPI,False,Normal
+TXN-1575,2026-05-15,16:00,Food,659.21,Organic veggies shop,UPI,False,Normal
+TXN-1576,2026-05-15,18:30,Travel,107.0,Metro recharge,UPI,False,Normal
+TXN-1577,2026-05-16,10:04,Food,986.47,McDonalds lunch,Credit Card,False,Normal
+TXN-1578,2026-05-16,17:45,Travel,486.0,Petrol pump,Credit Card,False,Normal
+TXN-1579,2026-05-16,19:30,Entertainment,2168.0,BookMyShow booking,Credit Card,False,Normal
+TXN-1580,2026-05-16,22:16,Food,187.46,Cafe coffee day,Credit Card,False,Normal
+TXN-1581,2026-05-17,10:06,Food,1109.0,Zomato order,UPI,False,Normal
+TXN-1582,2026-05-17,14:45,Travel,749.0,Petrol pump,UPI,False,Normal
+TXN-1583,2026-05-17,18:30,Entertainment,2073.0,Bowling alley,Credit Card,False,Normal
+TXN-1584,2026-05-17,22:45,Food,3154.23,Organic veggies shop,Cash,False,Normal
+TXN-1585,2026-05-18,08:30,Food,613.92,Fine dining dinner,UPI,False,Normal
+TXN-1586,2026-05-18,09:15,Travel,115.0,Auto fare,UPI,False,Normal
+TXN-1587,2026-05-18,16:01,Food,465.23,Local tea stall,UPI,False,Normal
+TXN-1588,2026-05-18,17:30,Entertainment,877.0,BookMyShow booking,Credit Card,False,Normal
+TXN-1589,2026-05-18,18:30,Travel,205.0,Uber ride,UPI,False,Normal
+TXN-1590,2026-05-19,09:15,Travel,138.0,Uber ride,UPI,False,Normal
+TXN-1591,2026-05-19,09:53,Food,312.95,Local tea stall,Cash,False,Normal
+TXN-1592,2026-05-19,17:20,Food,126.83,Zomato order,UPI,False,Normal
+TXN-1593,2026-05-19,18:30,Travel,157.0,Auto fare,UPI,False,Normal
+TXN-1594,2026-05-19,19:33,Food,127.98,Local tea stall,UPI,False,Normal
+TXN-1595,2026-05-20,09:15,Travel,198.0,Uber ride,UPI,False,Normal
+TXN-1596,2026-05-20,12:43,Food,157.0,Grocery supermarket,Debit Card,False,Normal
+TXN-1597,2026-05-20,15:20,Food,197.86,Local tea stall,Debit Card,False,Normal
+TXN-1598,2026-05-20,18:30,Travel,118.0,Metro recharge,UPI,False,Normal
+TXN-1599,2026-05-21,09:15,Travel,168.0,Metro recharge,UPI,False,Normal
+TXN-1600,2026-05-21,12:07,Food,562.68,Swiggy order,Credit Card,False,Normal
+TXN-1601,2026-05-21,14:43,Food,99.38,Local tea stall,UPI,False,Normal
+TXN-1602,2026-05-21,18:30,Travel,101.0,Auto fare,UPI,False,Normal
+TXN-1603,2026-05-22,09:15,Travel,176.0,Uber ride,UPI,False,Normal
+TXN-1604,2026-05-22,11:26,Food,1254.64,Cafe coffee day,UPI,False,Normal
+TXN-1605,2026-05-22,14:23,Food,226.7,Fine dining dinner,UPI,False,Normal
+TXN-1606,2026-05-22,18:30,Travel,82.0,Auto fare,UPI,False,Normal
+TXN-1607,2026-05-23,12:02,Food,3171.05,Cafe coffee day,UPI,False,Normal
+TXN-1608,2026-05-23,17:26,Shopping,1722.0,Footwear store,Debit Card,False,Normal
+TXN-1609,2026-05-23,17:30,Entertainment,2781.0,PVR Movie tickets,UPI,False,Normal
+TXN-1610,2026-05-23,17:57,Food,149.91,Grocery supermarket,UPI,False,Normal
+TXN-1611,2026-05-23,19:45,Travel,872.0,Petrol pump,Debit Card,False,Normal
+TXN-1612,2026-05-23,22:24,Food,1046.03,Swiggy order,UPI,False,Normal
+TXN-1613,2026-05-24,08:13,Food,286.54,McDonalds lunch,Cash,False,Normal
+TXN-1614,2026-05-24,13:30,Shopping,5910.0,Electronics purchase,Credit Card,False,Normal
+TXN-1615,2026-05-24,22:15,Shopping,9500.0,Foreign Store Txn #1,Credit Card,True,Card Cloning / Fraud Burst
+TXN-1616,2026-05-24,22:17,Shopping,9500.0,Foreign Store Txn #2,Credit Card,True,Card Cloning / Fraud Burst
+TXN-1617,2026-05-24,22:19,Shopping,9500.0,Foreign Store Txn #3,Credit Card,True,Card Cloning / Fraud Burst
+TXN-1618,2026-05-24,22:21,Shopping,9500.0,Foreign Store Txn #4,Credit Card,True,Card Cloning / Fraud Burst
+TXN-1619,2026-05-25,09:15,Travel,182.0,Auto fare,UPI,False,Normal
+TXN-1620,2026-05-25,11:19,Food,610.58,Local tea stall,UPI,False,Normal
+TXN-1621,2026-05-25,17:36,Food,460.73,Swiggy order,UPI,False,Normal
+TXN-1622,2026-05-25,18:30,Travel,117.0,Auto fare,UPI,False,Normal
+TXN-1623,2026-05-26,09:15,Travel,199.0,Auto fare,UPI,False,Normal
+TXN-1624,2026-05-26,12:15,Food,169.41,Swiggy order,Debit Card,False,Normal
+TXN-1625,2026-05-26,14:03,Food,329.75,Local tea stall,Debit Card,False,Normal
+TXN-1626,2026-05-26,18:30,Travel,103.0,Metro recharge,UPI,False,Normal
+TXN-1627,2026-05-27,08:45,Food,136.47,Swiggy order,Credit Card,False,Normal
+TXN-1628,2026-05-27,09:15,Travel,192.0,Auto fare,UPI,False,Normal
+TXN-1629,2026-05-27,11:18,Food,283.06,Fine dining dinner,UPI,False,Normal
+TXN-1630,2026-05-27,18:30,Travel,142.0,Metro recharge,UPI,False,Normal
+TXN-1631,2026-05-27,19:29,Food,1485.49,Zomato order,UPI,False,Normal
+TXN-1632,2026-05-28,09:15,Travel,216.0,Uber ride,UPI,False,Normal
+TXN-1633,2026-05-28,11:19,Food,619.05,Swiggy order,UPI,False,Normal
+TXN-1634,2026-05-28,13:46,Food,720.97,Fine dining dinner,UPI,False,Normal
+TXN-1635,2026-05-28,18:30,Travel,169.0,Metro recharge,UPI,False,Normal
+TXN-1636,2026-05-28,19:53,Food,440.08,Fine dining dinner,UPI,False,Normal
+TXN-1637,2026-05-29,09:15,Travel,114.0,Metro recharge,UPI,False,Normal
+TXN-1638,2026-05-29,18:30,Travel,125.0,Metro recharge,UPI,False,Normal
+TXN-1639,2026-05-29,20:05,Food,335.49,Swiggy order,UPI,False,Normal
+TXN-1640,2026-05-29,20:42,Food,88.57,Organic veggies shop,Debit Card,False,Normal
+TXN-1641,2026-05-30,12:09,Food,1889.25,Organic veggies shop,Debit Card,False,Normal
+TXN-1642,2026-05-30,17:03,Food,176.21,Grocery supermarket,Cash,False,Normal
+TXN-1643,2026-05-30,17:45,Travel,1011.0,Petrol pump,Credit Card,False,Normal
+TXN-1644,2026-05-30,20:30,Entertainment,687.0,Spotify premium,UPI,False,Normal
+TXN-1645,2026-05-31,14:27,Food,1118.65,McDonalds lunch,Cash,False,Normal
+TXN-1646,2026-05-31,16:35,Food,152.5,Organic veggies shop,UPI,False,Normal
+TXN-1647,2026-05-31,17:29,Food,167.29,Organic veggies shop,UPI,False,Normal
+TXN-1648,2026-05-31,19:12,Shopping,1381.0,Gift store,Credit Card,False,Normal
+TXN-1649,2026-05-31,19:30,Entertainment,2797.0,Bar and lounge,UPI,False,Normal
+TXN-1650,2026-06-01,09:15,Travel,199.0,Metro recharge,UPI,False,Normal
+TXN-1651,2026-06-01,10:30,Rent,22689.0,PG accommodation rent,Net Banking,False,Normal
+TXN-1652,2026-06-01,14:05,Food,885.32,Swiggy order,UPI,False,Normal
+TXN-1653,2026-06-01,15:10,Food,1237.64,Cafe coffee day,Credit Card,False,Normal
+TXN-1654,2026-06-01,18:30,Travel,207.0,Uber ride,UPI,False,Normal
+TXN-1655,2026-06-02,09:15,Travel,194.0,Auto fare,UPI,False,Normal
+TXN-1656,2026-06-02,14:25,Food,154.27,Organic veggies shop,UPI,False,Normal
+TXN-1657,2026-06-02,18:30,Travel,168.0,Auto fare,UPI,False,Normal
+TXN-1658,2026-06-03,09:15,Travel,165.0,Metro recharge,UPI,False,Normal
+TXN-1659,2026-06-03,12:03,Food,269.44,McDonalds lunch,UPI,False,Normal
+TXN-1660,2026-06-03,18:30,Travel,112.0,Uber ride,UPI,False,Normal
+TXN-1661,2026-06-04,09:15,Travel,164.0,Uber ride,UPI,False,Normal
+TXN-1662,2026-06-04,13:45,Food,294.57,Fine dining dinner,UPI,False,Normal
+TXN-1663,2026-06-04,16:38,Food,510.65,Organic veggies shop,Credit Card,False,Normal
+TXN-1664,2026-06-04,18:30,Travel,84.0,Metro recharge,UPI,False,Normal
+TXN-1665,2026-06-05,09:15,Travel,142.0,Metro recharge,UPI,False,Normal
+TXN-1666,2026-06-05,10:38,Food,355.94,Local tea stall,UPI,False,Normal
+TXN-1667,2026-06-05,11:00,Subscriptions,2000.0,Gym membership,Debit Card,False,Normal
+TXN-1668,2026-06-05,15:37,Food,654.69,Fine dining dinner,UPI,False,Normal
+TXN-1669,2026-06-05,18:30,Travel,128.0,Metro recharge,UPI,False,Normal
+TXN-1670,2026-06-06,12:14,Food,1477.57,Cafe coffee day,Debit Card,False,Normal
+TXN-1671,2026-06-06,20:27,Shopping,5776.0,Footwear store,Credit Card,False,Normal
+TXN-1672,2026-06-06,21:51,Food,605.6,Cafe coffee day,UPI,False,Normal
+TXN-1673,2026-06-06,22:30,Entertainment,2491.0,PVR Movie tickets,Credit Card,False,Normal
+TXN-1674,2026-06-07,10:05,Food,437.02,Swiggy order,UPI,False,Normal
+TXN-1675,2026-06-07,18:23,Shopping,3355.0,Decathlon sports,Debit Card,False,Normal
+TXN-1676,2026-06-07,18:49,Food,205.78,Local tea stall,UPI,False,Normal
+TXN-1677,2026-06-08,09:15,Travel,159.0,Auto fare,UPI,False,Normal
+TXN-1678,2026-06-08,17:19,Food,365.61,Organic veggies shop,UPI,False,Normal
+TXN-1679,2026-06-08,18:30,Travel,210.0,Uber ride,UPI,False,Normal
+TXN-1680,2026-06-08,22:14,Food,943.16,McDonalds lunch,Credit Card,False,Normal
+TXN-1681,2026-06-09,09:15,Travel,189.0,Metro recharge,UPI,False,Normal
+TXN-1682,2026-06-09,18:30,Travel,98.0,Uber ride,UPI,False,Normal
+TXN-1683,2026-06-09,19:00,Food,91.88,Organic veggies shop,UPI,False,Normal
+TXN-1684,2026-06-09,19:47,Food,137.75,Organic veggies shop,UPI,False,Normal
+TXN-1685,2026-06-10,09:15,Travel,207.0,Auto fare,UPI,False,Normal
+TXN-1686,2026-06-10,11:27,Food,827.76,McDonalds lunch,UPI,False,Normal
+TXN-1687,2026-06-10,14:15,Utilities,3652.0,Electricity bill,UPI,False,Normal
+TXN-1688,2026-06-10,14:52,Food,465.83,Local tea stall,Credit Card,False,Normal
+TXN-1689,2026-06-10,18:30,Travel,106.0,Uber ride,UPI,False,Normal
+TXN-1690,2026-06-10,20:30,Entertainment,2439.0,Gaming zone,UPI,False,Normal
+TXN-1691,2026-06-11,09:15,Travel,195.0,Auto fare,UPI,False,Normal
+TXN-1692,2026-06-11,12:34,Food,152.64,Organic veggies shop,Debit Card,False,Normal
+TXN-1693,2026-06-11,18:30,Travel,213.0,Auto fare,UPI,False,Normal
+TXN-1694,2026-06-12,09:15,Travel,113.0,Metro recharge,UPI,False,Normal
+TXN-1695,2026-06-12,10:11,Food,222.9,McDonalds lunch,UPI,False,Normal
+TXN-1696,2026-06-12,12:27,Food,692.0,Fine dining dinner,UPI,False,Normal
+TXN-1697,2026-06-12,18:30,Travel,120.0,Auto fare,UPI,False,Normal
+TXN-1698,2026-06-12,19:08,Food,235.0,Fine dining dinner,UPI,False,Normal
+TXN-1699,2026-06-13,11:45,Travel,882.0,Petrol pump,Credit Card,False,Normal
+TXN-1700,2026-06-13,13:16,Food,1304.25,Organic veggies shop,UPI,False,Normal
+TXN-1701,2026-06-13,22:26,Food,777.47,Cafe coffee day,UPI,False,Normal
+TXN-1702,2026-06-13,22:30,Entertainment,2748.0,Gaming zone,Credit Card,False,Normal
+TXN-1703,2026-06-14,12:34,Food,1051.42,Fine dining dinner,UPI,False,Normal
+TXN-1704,2026-06-14,13:45,Travel,859.0,Petrol pump,Debit Card,False,Normal
+TXN-1705,2026-06-14,14:22,Food,194.53,Swiggy order,UPI,False,Normal
+TXN-1706,2026-06-14,17:24,Food,296.93,Local tea stall,UPI,False,Normal
+TXN-1707,2026-06-14,17:30,Entertainment,1145.0,Bowling alley,Credit Card,False,Normal
+TXN-1708,2026-06-14,19:34,Shopping,2587.0,Decathlon sports,Debit Card,False,Normal
+TXN-1709,2026-06-15,08:00,Subscriptions,649.0,Netflix monthly,Credit Card,False,Normal
+TXN-1710,2026-06-15,08:05,Subscriptions,820.0,GitHub Copilot,Credit Card,False,Normal
+TXN-1711,2026-06-15,09:15,Travel,109.0,Auto fare,UPI,False,Normal
+TXN-1712,2026-06-15,11:52,Food,356.88,Local tea stall,UPI,False,Normal
+TXN-1713,2026-06-15,18:30,Travel,157.0,Metro recharge,UPI,False,Normal
+TXN-1714,2026-06-15,18:33,Food,287.37,Local tea stall,UPI,False,Normal
+TXN-1715,2026-06-15,22:30,Entertainment,653.0,Gaming zone,UPI,False,Normal
+TXN-1716,2026-06-16,09:15,Travel,98.0,Uber ride,UPI,False,Normal
+TXN-1717,2026-06-16,16:18,Food,1341.28,Swiggy order,Debit Card,False,Normal
+TXN-1718,2026-06-16,17:13,Shopping,3610.0,Myntra shopping,Debit Card,False,Normal
+TXN-1719,2026-06-16,18:30,Travel,107.0,Metro recharge,UPI,False,Normal
+TXN-1720,2026-06-17,08:29,Food,96.53,Grocery supermarket,Credit Card,False,Normal
+TXN-1721,2026-06-17,09:15,Travel,131.0,Metro recharge,UPI,False,Normal
+TXN-1722,2026-06-17,15:37,Food,124.84,Fine dining dinner,UPI,False,Normal
+TXN-1723,2026-06-17,17:30,Entertainment,2881.0,Bar and lounge,Credit Card,False,Normal
+TXN-1724,2026-06-17,18:30,Travel,168.0,Uber ride,UPI,False,Normal
+TXN-1725,2026-06-18,09:15,Travel,189.0,Uber ride,UPI,False,Normal
+TXN-1726,2026-06-18,09:15,Miscellaneous,481.0,Emergency cash transfer,UPI,False,Normal
+TXN-1727,2026-06-18,11:27,Food,749.31,Cafe coffee day,Credit Card,False,Normal
+TXN-1728,2026-06-18,18:30,Travel,165.0,Uber ride,UPI,False,Normal
+TXN-1729,2026-06-19,09:15,Travel,148.0,Auto fare,UPI,False,Normal
+TXN-1730,2026-06-19,10:10,Food,1966.46,Grocery supermarket,Debit Card,False,Normal
+TXN-1731,2026-06-19,18:30,Travel,127.0,Metro recharge,UPI,False,Normal
+TXN-1732,2026-06-20,10:45,Travel,1431.0,Petrol pump,Debit Card,False,Normal
+TXN-1733,2026-06-20,18:11,Shopping,4459.0,Footwear store,Credit Card,False,Normal
+TXN-1734,2026-06-20,19:30,Entertainment,2573.0,Gaming zone,UPI,False,Normal
+TXN-1735,2026-06-20,20:08,Food,840.93,Swiggy order,Debit Card,False,Normal
+TXN-1736,2026-06-21,12:50,Food,515.22,Organic veggies shop,Debit Card,False,Normal
+TXN-1737,2026-06-21,16:11,Shopping,1378.0,Mall clothing,Debit Card,False,Normal
+TXN-1738,2026-06-21,16:45,Travel,747.0,Petrol pump,Credit Card,False,Normal
+TXN-1739,2026-06-22,08:07,Food,431.89,Grocery supermarket,UPI,False,Normal
+TXN-1740,2026-06-22,09:15,Travel,106.0,Metro recharge,UPI,False,Normal
+TXN-1741,2026-06-22,16:17,Food,237.22,Zomato order,UPI,False,Normal
+TXN-1742,2026-06-22,18:30,Travel,215.0,Metro recharge,UPI,False,Normal
+TXN-1743,2026-06-23,09:15,Travel,128.0,Metro recharge,UPI,False,Normal
+TXN-1744,2026-06-23,10:39,Food,302.04,Swiggy order,UPI,False,Normal
+TXN-1745,2026-06-23,11:55,Food,392.8,Swiggy order,Credit Card,False,Normal
+TXN-1746,2026-06-23,18:30,Travel,125.0,Metro recharge,UPI,False,Normal
+TXN-1747,2026-06-23,18:42,Shopping,5299.0,Amazon purchase,Credit Card,False,Normal
+TXN-1748,2026-06-24,09:15,Travel,167.0,Uber ride,UPI,False,Normal
+TXN-1749,2026-06-24,16:23,Food,111.89,Grocery supermarket,Credit Card,False,Normal
+TXN-1750,2026-06-24,18:30,Travel,100.0,Auto fare,UPI,False,Normal
+TXN-1751,2026-06-24,21:41,Food,201.6,Zomato order,Cash,False,Normal
+TXN-1752,2026-06-25,09:15,Travel,155.0,Uber ride,UPI,False,Normal
+TXN-1753,2026-06-25,18:30,Travel,151.0,Uber ride,UPI,False,Normal
+TXN-1754,2026-06-25,18:45,Food,1807.61,Cafe coffee day,UPI,False,Normal
+TXN-1755,2026-06-25,21:44,Food,255.64,Swiggy order,UPI,False,Normal
+TXN-1756,2026-06-26,09:15,Travel,163.0,Auto fare,UPI,False,Normal
+TXN-1757,2026-06-26,15:24,Food,434.1,Local tea stall,UPI,False,Normal
+TXN-1758,2026-06-26,18:30,Travel,89000.0,International Flight Booking,UPI,True,Global Outlier (High Amount)
+TXN-1759,2026-06-26,20:25,Food,1165.85,McDonalds lunch,Debit Card,False,Normal
+TXN-1760,2026-06-27,08:32,Food,470.29,Organic veggies shop,UPI,False,Normal
+TXN-1761,2026-06-27,11:45,Travel,1358.0,Petrol pump,Credit Card,False,Normal
+TXN-1762,2026-06-27,12:18,Food,715.5,Organic veggies shop,Credit Card,False,Normal
+TXN-1763,2026-06-28,14:27,Food,262.79,Cafe coffee day,Credit Card,False,Normal
+TXN-1764,2026-06-28,15:45,Travel,786.0,Petrol pump,UPI,False,Normal
+TXN-1765,2026-06-28,18:01,Shopping,6000.0,Footwear store,Debit Card,False,Normal
+TXN-1766,2026-06-28,21:17,Food,238.19,McDonalds lunch,UPI,False,Normal
+TXN-1767,2026-06-29,09:15,Travel,206.0,Auto fare,UPI,False,Normal
+TXN-1768,2026-06-29,18:30,Travel,102.0,Auto fare,UPI,False,Normal
+TXN-1769,2026-06-29,21:30,Entertainment,1961.0,PVR Movie tickets,Credit Card,False,Normal
+TXN-1770,2026-06-29,22:25,Food,923.3,Zomato order,Debit Card,False,Normal
