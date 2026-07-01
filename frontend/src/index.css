@@ -1102,8 +1102,8 @@ input[type="range"].form-range::-webkit-slider-thumb:hover {
 /* Premium PDF Print-Ready Dossier Formatting Styles */
 @media print {
   body, html {
-    background: #000000 !important;
-    color: #ffffff !important;
+    background: #ffffff !important;
+    color: #05070c !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -1129,18 +1129,34 @@ input[type="range"].form-range::-webkit-slider-thumb:hover {
     padding: 20px !important;
     max-width: 100% !important;
     width: 100% !important;
+    color: #05070c !important;
   }
   
   .glass-card, .metric-card {
-    background: rgba(13, 17, 28, 0.95) !important;
-    border: 1px solid rgba(0, 242, 254, 0.15) !important;
+    background: #ffffff !important;
+    color: #05070c !important;
+    border: 1px solid #e2e8f0 !important;
     box-shadow: none !important;
     page-break-inside: avoid;
   }
+
+  .glow-title {
+    color: #05070c !important;
+    text-shadow: none !important;
+  }
+  
+  .metric-value {
+    color: #05070c !important;
+  }
+
+  .metric-label {
+    color: #64748b !important;
+  }
   
   .factor-card {
-    background: rgba(255,255,255,0.02) !important;
-    border: 1px solid rgba(255,255,255,0.08) !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #05070c !important;
   }
   
   .cyber-corner {

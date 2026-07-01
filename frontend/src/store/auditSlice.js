@@ -35,7 +35,8 @@ const initialState = {
   loading: false,
   forecastLoading: false,
   compareLoading: false,
-  error: null
+  error: null,
+  resolvedTxnIds: []
 };
 
 // Async Thunks
@@ -151,6 +152,7 @@ const auditSlice = createSlice({
     setDataSource: (state, action) => {
       state.dataSource = action.payload;
       state.simulationData = [];
+      state.resolvedTxnIds = [];
       if (action.payload === 'demo') {
         state.error = null;
       }
@@ -199,9 +201,24 @@ const auditSlice = createSlice({
         t => !t.Transaction_ID.startsWith('TXN-SIM')
       );
       state.simulationData = [];
+      state.resolvedTxnIds = [];
     },
     clearError: (state) => {
       state.error = null;
+    },
+    resolveAnomaly: (state, action) => {
+      const txnId = action.payload;
+      if (!state.resolvedTxnIds.includes(txnId)) {
+        state.resolvedTxnIds.push(txnId);
+      }
+      
+      const mapper = t => t.Transaction_ID === txnId 
+        ? { ...t, Anomaly: 'Normal', Is_Anomaly: false, Anomaly_Type: 'Normal (Resolved)', Resolved: true } 
+        : t;
+      
+      state.transactions = state.transactions.map(mapper);
+      state.analyzedData = state.analyzedData.map(mapper);
+      state.simulationData = state.simulationData.map(mapper);
     }
   },
   extraReducers: (builder) => {
@@ -213,7 +230,11 @@ const auditSlice = createSlice({
       })
       .addCase(runAnalysis.fulfilled, (state, action) => {
         state.loading = false;
-        state.analyzedData = action.payload.data;
+        state.analyzedData = action.payload.data.map(item => 
+          state.resolvedTxnIds.includes(item.Transaction_ID)
+            ? { ...item, Anomaly: 'Normal', Is_Anomaly: false, Anomaly_Type: 'Normal (Resolved)', Resolved: true }
+            : item
+        );
         state.pcaData = action.payload.pca;
         state.featuresUsed = action.payload.features_used;
         state.featureShift = action.payload.feature_shift;
@@ -275,7 +296,8 @@ export const {
   setIsExpertMode,
   addSimulationData,
   resetSimulation,
-  clearError
+  clearError,
+  resolveAnomaly
 } = auditSlice.actions;
 
 export default auditSlice.reducer;

@@ -15,7 +15,8 @@ import {
   runAnalysis,
   fetchDemoData,
   runModelComparison,
-  runForecasting
+  runForecasting,
+  resolveAnomaly
 } from '../store/auditSlice';
 
 export const useAudit = () => {
@@ -94,6 +95,10 @@ export const useAudit = () => {
     dispatch(setTransactions(list));
   };
 
+  const approveAnomaly = (txnId) => {
+    dispatch(resolveAnomaly(txnId));
+  };
+
   return {
     ...state,
     changeDataSource,
@@ -111,6 +116,7 @@ export const useAudit = () => {
     triggerModelComparison,
     triggerForecasting,
     resetError,
-    updateTransactionsList
+    updateTransactionsList,
+    approveAnomaly
   };
 };

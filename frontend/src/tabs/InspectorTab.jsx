@@ -5,19 +5,41 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ReferenceLine
 } from 'recharts';
 import { AlertOctagon, HelpCircle, Calendar, DollarSign, Activity, Cpu } from 'lucide-react';
+import { useAudit } from '../hooks/useAudit';
 
 function InspectorTab({ data, apiBase, isExpertMode }) {
-  const anomalies = useMemo(() => data.filter(item => item.Anomaly === 'Anomaly'), [data]);
+  const { approveAnomaly } = useAudit();
+  const [filterStatus, setFilterStatus] = useState('active'); // 'active' | 'resolved' | 'all'
   const [selectedTxnId, setSelectedTxnId] = useState(null);
   const [explanation, setExplanation] = useState(null);
   const [loading, setLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
+  const hasAnyOutliers = useMemo(() => {
+    return data.some(item => item.Anomaly === 'Anomaly' || item.Resolved === true || (item.Anomaly === 'Normal' && String(item.Anomaly_Type).includes('Resolved')));
+  }, [data]);
+
+  const displayedAnomalies = useMemo(() => {
+    return data.filter(item => {
+      if (filterStatus === 'active') {
+        return item.Anomaly === 'Anomaly';
+      }
+      if (filterStatus === 'resolved') {
+        return item.Resolved === true || (item.Anomaly === 'Normal' && String(item.Anomaly_Type).includes('Resolved'));
+      }
+      return item.Anomaly === 'Anomaly' || item.Resolved === true || (item.Anomaly === 'Normal' && String(item.Anomaly_Type).includes('Resolved'));
+    });
+  }, [data, filterStatus]);
+
   useEffect(() => {
-    if (anomalies.length > 0 && !selectedTxnId) {
-      setSelectedTxnId(anomalies[0].Transaction_ID);
+    if (displayedAnomalies.length > 0) {
+      if (!selectedTxnId || !displayedAnomalies.some(a => a.Transaction_ID === selectedTxnId)) {
+        setSelectedTxnId(displayedAnomalies[0].Transaction_ID);
+      }
+    } else {
+      setSelectedTxnId(null);
     }
-  }, [anomalies, selectedTxnId]);
+  }, [displayedAnomalies, selectedTxnId]);
 
   useEffect(() => {
     if (selectedTxnId) {
@@ -50,7 +72,7 @@ function InspectorTab({ data, apiBase, isExpertMode }) {
   };
 
   const filteredAnoms = useMemo(() => {
-    return anomalies.filter(a => {
+    return displayedAnomalies.filter(a => {
       const term = searchTerm.toLowerCase();
       return (
         a.Transaction_ID.toLowerCase().includes(term) ||
@@ -59,11 +81,11 @@ function InspectorTab({ data, apiBase, isExpertMode }) {
         String(a.Amount).includes(term)
       );
     });
-  }, [anomalies, searchTerm]);
+  }, [displayedAnomalies, searchTerm]);
 
   const selectedTxn = useMemo(() => {
-    return anomalies.find(a => a.Transaction_ID === selectedTxnId);
-  }, [anomalies, selectedTxnId]);
+    return data.find(a => a.Transaction_ID === selectedTxnId);
+  }, [data, selectedTxnId]);
 
   // Generate metrics for Explainable AI (Radar & SHAP force charts)
   const xaiData = useMemo(() => {
@@ -114,7 +136,7 @@ function InspectorTab({ data, apiBase, isExpertMode }) {
 
   return (
     <div>
-      {anomalies.length === 0 ? (
+      {!hasAnyOutliers ? (
         <div className="glass-card" style={{ textAlign: 'center', padding: '48px' }}>
           <AlertOctagon size={48} className="text-normal-color" style={{ margin: '0 auto 16px auto', color: '#10b981' }} />
           <h3>Zero Anomaly Flags Detected</h3>
@@ -143,6 +165,31 @@ function InspectorTab({ data, apiBase, isExpertMode }) {
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
+
+            {/* Segmented Filter Buttons */}
+            <div style={{ display: 'flex', gap: '6px', marginBottom: '14px' }}>
+              {['active', 'resolved', 'all'].map(status => (
+                <button
+                  key={status}
+                  onClick={() => setFilterStatus(status)}
+                  style={{
+                    flex: 1,
+                    background: filterStatus === status ? 'rgba(0, 242, 254, 0.12)' : 'rgba(255, 255, 255, 0.02)',
+                    border: '1px solid',
+                    borderColor: filterStatus === status ? 'var(--accent-cyan)' : 'var(--border-glass)',
+                    color: filterStatus === status ? 'var(--accent-cyan)' : 'var(--text-secondary)',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    padding: '6px 0',
+                    borderRadius: '6px',
+                    textTransform: 'uppercase'
+                  }}
+                  className="clickable"
+                >
+                  {status}
+                </button>
+              ))}
+            </div>
             
             <div className="table-container" style={{ flex: 1, overflowY: 'auto' }}>
               <table className="premium-table">
@@ -157,6 +204,7 @@ function InspectorTab({ data, apiBase, isExpertMode }) {
                 <tbody>
                   {filteredAnoms.map(row => {
                     const badge = severityBadge(row.Anomaly_Score);
+                    const isResolved = row.Resolved === true || row.Anomaly === 'Normal';
                     return (
                       <tr 
                         key={row.Transaction_ID} 
@@ -165,12 +213,12 @@ function InspectorTab({ data, apiBase, isExpertMode }) {
                       >
                         <td style={{ fontWeight: 700, fontSize: '0.8rem' }}>{row.Transaction_ID}</td>
                         <td style={{ fontSize: '0.82rem' }}>{row.Category}</td>
-                        <td style={{ color: 'var(--anomaly-color)', fontWeight: 700, fontSize: '0.82rem' }}>
+                        <td style={{ color: isResolved ? 'var(--normal-color)' : 'var(--anomaly-color)', fontWeight: 700, fontSize: '0.82rem' }}>
                           ₹{row.Amount.toLocaleString(undefined, { minimumFractionDigits: 0 })}
                         </td>
                         <td>
-                          <span className={`badge ${badge.css}`} style={{ fontSize: '0.58rem', padding: '2px 6px' }}>
-                            {badge.text}
+                          <span className={`badge ${isResolved ? 'normal' : badge.css}`} style={{ fontSize: '0.58rem', padding: '2px 6px' }}>
+                            {isResolved ? 'Resolved' : badge.text}
                           </span>
                         </td>
                       </tr>
@@ -193,7 +241,7 @@ function InspectorTab({ data, apiBase, isExpertMode }) {
                 <span style={{ color: 'var(--text-secondary)' }}>Aggregating local SHAP and Radar coordinates...</span>
               </div>
             ) : explanation && selectedTxn ? (
-              <div className="glass-card anomaly-border" style={{ minHeight: '100%' }}>
+              <div className="glass-card anomaly-border" style={{ minHeight: '100%', borderColor: selectedTxn.Resolved ? 'rgba(16, 185, 129, 0.25)' : 'rgba(255, 59, 105, 0.25)', background: selectedTxn.Resolved ? 'rgba(16, 185, 129, 0.01)' : 'rgba(255, 59, 105, 0.01)' }}>
                 <span className="cyber-corner cyber-corner-tl" />
                 <span className="cyber-corner cyber-corner-tr" />
                 <span className="cyber-corner cyber-corner-bl" />
@@ -201,15 +249,37 @@ function InspectorTab({ data, apiBase, isExpertMode }) {
                 
                 {/* Header Section */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-glass)', paddingBottom: '12px', marginBottom: '16px' }}>
-                  <h3 style={{ color: 'var(--anomaly-color)', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.15rem' }}>
+                  <h3 style={{ color: selectedTxn.Resolved ? 'var(--normal-color)' : 'var(--anomaly-color)', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.15rem' }}>
                     <AlertOctagon size={20} /> Transaction {selectedTxn.Transaction_ID}
                   </h3>
-                  <div style={{ display: 'flex', gap: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    {!selectedTxn.Resolved ? (
+                      <button
+                        onClick={() => approveAnomaly(selectedTxn.Transaction_ID)}
+                        style={{
+                          background: 'rgba(16, 185, 129, 0.1)',
+                          border: '1px solid rgba(16, 185, 129, 0.3)',
+                          color: '#34d399',
+                          fontSize: '0.75rem',
+                          fontWeight: 700,
+                          padding: '6px 12px',
+                          borderRadius: '6px',
+                          marginRight: '6px'
+                        }}
+                        className="clickable"
+                      >
+                        ✅ Approve / Flag Safe
+                      </button>
+                    ) : (
+                      <span style={{ fontSize: '0.75rem', color: 'var(--normal-color)', fontWeight: 700, marginRight: '12px' }}>
+                        🛡️ Approved Safe
+                      </span>
+                    )}
                     <span className="badge anomaly" style={{ textTransform: 'uppercase', fontSize: '0.65rem' }}>
                       Confidence: {Math.round(selectedTxn.Confidence_Score || 75)}%
                     </span>
-                    <span className={`badge ${severityBadge(selectedTxn.Anomaly_Score).css}`} style={{ fontSize: '0.65rem' }}>
-                      {severityBadge(selectedTxn.Anomaly_Score).text} Risk
+                    <span className={`badge ${selectedTxn.Resolved ? 'normal' : severityBadge(selectedTxn.Anomaly_Score).css}`} style={{ fontSize: '0.65rem' }}>
+                      {selectedTxn.Resolved ? 'Resolved' : severityBadge(selectedTxn.Anomaly_Score).text}
                     </span>
                   </div>
                 </div>

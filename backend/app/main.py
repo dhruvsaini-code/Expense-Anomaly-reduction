@@ -26,7 +26,7 @@ class CompareRequest(BaseModel):
 
 
 app = FastAPI(
-    title="Aegis Auditor Backend API",
+    title="Yoyo Anomaly Detection Backend API",
     description="REST API for ML Expense Anomaly Detection",
     version="1.0.0"
 )
@@ -48,7 +48,7 @@ class AnalyzeRequest(BaseModel):
 
 @app.get("/api/health")
 def health_check():
-    return {"status": "healthy", "service": "Aegis Auditor ML API"}
+    return {"status": "healthy", "service": "Yoyo Anomaly Detection ML API"}
 
 @app.get("/api/demo-data")
 def get_demo_data():

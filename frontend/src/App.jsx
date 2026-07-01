@@ -7,7 +7,7 @@ import AuditTab from './tabs/AuditTab';
 
 // Custom Enterprise & Interactive Components
 import SubscriptionModal from './components/SubscriptionModal';
-import AegisChatbot from './components/AegisChatbot';
+import YoyoChatbot from './components/YoyoChatbot';
 import PlaygroundControls from './components/PlaygroundControls';
 import ParticleBackground from './components/ParticleBackground';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -252,6 +252,22 @@ function App() {
     injectSimulation(burstTxns);
   };
 
+  const injectCustom = (customTxn) => {
+    const customId = `TXN-SIM-CUST-${Date.now().toString().slice(-4)}`;
+    const formattedTxn = {
+      Transaction_ID: customId,
+      Date: customTxn.date,
+      Time: customTxn.time,
+      Category: customTxn.category,
+      Amount: parseFloat(customTxn.amount),
+      Description: customTxn.description,
+      Payment_Method: customTxn.paymentMethod,
+      Is_Anomaly: false,
+      Anomaly_Type: 'Simulated Outlier'
+    };
+    injectSimulation(formattedTxn);
+  };
+
   return (
     <ErrorBoundary>
       <div className="app-container">
@@ -267,7 +283,7 @@ function App() {
         <div className="sidebar">
           <div className="sidebar-logo">
             <Shield className="text-accent-cyan" size={24} style={{ filter: 'drop-shadow(0 0 5px var(--accent-cyan))' }} />
-            <span>AEGIS <span>INTELLIGENCE</span></span>
+            <span>YOYO <span>ANOMALY DETECTION</span></span>
           </div>
           
           {/* Segmented Mode Selector */}
@@ -503,7 +519,7 @@ function App() {
         {/* Main Content Pane */}
         <div className="main-content">
           <div className="app-header">
-            <div className="glow-title">AEGIS AUDITOR</div>
+            <div className="glow-title">YOYO ANOMALY DETECTION</div>
             <div className="subtitle">AI Financial Intelligence & Decoupled Machine Learning Anomaly Detection Dashboard</div>
           </div>
 
@@ -593,6 +609,7 @@ function App() {
                     onReset={clearSimulation}
                     hasInjected={simulationData.length > 0}
                     isExpertMode={isExpertMode}
+                    onInjectCustom={injectCustom}
                   />
                   <DashboardTab 
                     data={analyzedData} 
@@ -636,7 +653,7 @@ function App() {
         </div>
 
         {/* AI Chatbot Floating Agent */}
-        <AegisChatbot />
+        <YoyoChatbot />
 
         {/* Sub modal */}
         <SubscriptionModal 

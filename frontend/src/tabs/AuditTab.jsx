@@ -194,7 +194,7 @@ function AuditTab({ data, model, isExpertMode, forecastData }) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.setAttribute('href', url);
-    link.setAttribute('download', `Aegis_Audit_Ledger_${model.replace(/ /g, '_')}.csv`);
+    link.setAttribute('download', `Yoyo_Audit_Ledger_${model.replace(/ /g, '_')}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

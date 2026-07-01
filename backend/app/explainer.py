@@ -3,6 +3,10 @@ import numpy as np
 from datetime import datetime, timedelta
 
 def explain_anomaly(txn_id, df_full):
+    """
+    Returns localized explainability text and severity benchmarks for a transaction.
+    Integrates features like Is_Night_Transaction and Velocity_Score.
+    """
     df_temp = df_full.copy()
     
     if 'Datetime' not in df_temp.columns:

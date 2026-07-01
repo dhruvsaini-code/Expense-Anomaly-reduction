@@ -31,6 +31,10 @@ def preprocess_and_engineer_features(df, selected_features=None):
     # Time delta
     df_feat['TimeDelta'] = df_feat['Datetime'].diff().dt.total_seconds().fillna(3600.0)
     
+    # New features
+    df_feat['Is_Night_Transaction'] = df_feat['Hour'].apply(lambda h: 1 if h < 6 or h >= 23 else 0)
+    df_feat['Velocity_Score'] = 1.0 / (df_feat['TimeDelta'] + 60.0)
+    
     # Cat stats
     cat_counts = df_feat['Category'].value_counts(normalize=True)
     df_feat['Category_Freq'] = df_feat['Category'].map(cat_counts)
@@ -51,13 +55,15 @@ def preprocess_and_engineer_features(df, selected_features=None):
     all_possible_features = [
         'Amount', 'Hour', 'DayOfWeek', 'DayOfMonth', 'IsWeekend', 
         'TimeDelta', 'Category_Freq', 'Payment_Method_Freq',
-        'Amount_to_CategoryMedian_Ratio', 'Amount_ZScore_Category'
+        'Amount_to_CategoryMedian_Ratio', 'Amount_ZScore_Category',
+        'Is_Night_Transaction', 'Velocity_Score'
     ]
     
     if selected_features is None:
         selected_features = [
             'Amount', 'Hour', 'DayOfWeek', 'IsWeekend',
-            'TimeDelta', 'Category_Freq', 'Amount_to_CategoryMedian_Ratio'
+            'TimeDelta', 'Category_Freq', 'Amount_to_CategoryMedian_Ratio',
+            'Is_Night_Transaction', 'Velocity_Score'
         ]
         
     selected_features = [f for f in selected_features if f in df_feat.columns]

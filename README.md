@@ -1,6 +1,6 @@
-# 🛡️ Aegis Auditor: Enterprise Expense Anomaly Detection Platform
+# 🛡️ Yoyo Anomaly Detection: Enterprise Expense Anomaly Detection Platform
 
-Aegis Auditor is a high-level, production-grade financial auditing dashboard powered by machine learning to identify anomalous transactions, potential credit card fraud, and billing leaks (e.g. duplicate subscription charges).
+Yoyo Anomaly Detection is a high-level, production-grade financial auditing dashboard powered by machine learning to identify anomalous transactions, potential credit card fraud, and billing leaks (e.g. duplicate subscription charges).
 
 Unlike basic scripts, this project is built using a modern decoupled architecture:
 1. **🚀 FastAPI Backend**: A high-performance Python REST API that runs the machine learning pipelines, performs feature engineering, and calculates explainability metrics.
@@ -98,7 +98,7 @@ Ensure you have Python 3.9+ and Node.js (with npm) installed.
 ---
 
 ## 🗃️ CSV Upload Schema
-If uploading custom statements, Aegis Auditor supports a flexible mapper. It requires at least:
+If uploading custom statements, Yoyo Anomaly Detection supports a flexible mapper. It requires at least:
 * **Date**: Format `YYYY-MM-DD`
 * **Category**: e.g., Food, Travel, Subscriptions
 * **Amount**: Numeric value
