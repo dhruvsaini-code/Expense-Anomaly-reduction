@@ -2,8 +2,19 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 const API_BASE = 'http://localhost:8000';
 
+const getHeaders = (state) => {
+  const token = state.audit.token;
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`;
+  }
+  return headers;
+};
+
 const initialState = {
   dataSource: 'demo', // 'demo' | 'upload'
+  datasetId: null, // Currently active dataset database ID
+  datasetsList: [], // List of datasets uploaded
   transactions: [],
   analyzedData: [],
   pcaData: [],
@@ -12,7 +23,16 @@ const initialState = {
   comparisonMetrics: [],
   forecastData: null,
   
-  selectedModel: 'Isolation Forest',
+  // Auth state
+  token: localStorage.getItem('token') || null,
+  user: localStorage.getItem('username') || null,
+  role: localStorage.getItem('role') || null,
+  authLoading: false,
+  authError: null,
+  usersList: [],
+  activityLogs: [],
+  
+  selectedModel: 'Ensemble', // default to ensemble
   modelParams: {
     contamination: 0.03,
     n_estimators: 100,
@@ -27,7 +47,6 @@ const initialState = {
   ],
   
   activeTab: 'overview',
-  isEnterprise: false,
   isModalOpen: false,
   isExpertMode: false,
   simulationData: [],
@@ -39,55 +58,214 @@ const initialState = {
   resolvedTxnIds: []
 };
 
-// Async Thunks
+// Async Thunks - Auth
+export const loginUser = createAsyncThunk(
+  'audit/loginUser',
+  async (credentials, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(credentials)
+      });
+      const data = await res.json();
+      if (res.ok) {
+        localStorage.setItem('token', data.access_token);
+        localStorage.setItem('username', data.username);
+        localStorage.setItem('role', data.role);
+        return data;
+      } else {
+        return rejectWithValue(data.detail || 'Login failed.');
+      }
+    } catch (err) {
+      return rejectWithValue('Connection to authorization server failed.');
+    }
+  }
+);
+
+export const registerUser = createAsyncThunk(
+  'audit/registerUser',
+  async (details, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(details)
+      });
+      const data = await res.json();
+      if (res.ok) {
+        localStorage.setItem('token', data.access_token);
+        localStorage.setItem('username', data.username);
+        localStorage.setItem('role', data.role);
+        return data;
+      } else {
+        return rejectWithValue(data.detail || 'Registration failed.');
+      }
+    } catch (err) {
+      return rejectWithValue('Connection to authorization server failed.');
+    }
+  }
+);
+
+export const fetchUsers = createAsyncThunk(
+  'audit/fetchUsers',
+  async (_, { getState, rejectWithValue }) => {
+    try {
+      const res = await fetch(`${API_BASE}/api/datasets/admin/users`, {
+        headers: getHeaders(getState())
+      });
+      const data = await res.json();
+      if (res.ok) return data;
+      return rejectWithValue(data.detail || 'Failed to fetch users list');
+    } catch (err) {
+      return rejectWithValue('Network error fetching users list');
+    }
+  }
+);
+
+export const changeUserRole = createAsyncThunk(
+  'audit/changeUserRole',
+  async ({ userId, role }, { getState, dispatch, rejectWithValue }) => {
+    try {
+      const res = await fetch(`${API_BASE}/api/datasets/admin/users/${userId}/role`, {
+        method: 'PUT',
+        headers: getHeaders(getState()),
+        body: JSON.stringify({ role })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        dispatch(fetchUsers());
+        dispatch(fetchActivityLogs());
+        return data;
+      }
+      return rejectWithValue(data.detail || 'Failed to update user role');
+    } catch (err) {
+      return rejectWithValue('Network error updating user role');
+    }
+  }
+);
+
+export const fetchActivityLogs = createAsyncThunk(
+  'audit/fetchActivityLogs',
+  async (_, { getState, rejectWithValue }) => {
+    try {
+      const res = await fetch(`${API_BASE}/api/datasets/activity-logs`, {
+        headers: getHeaders(getState())
+      });
+      const data = await res.json();
+      if (res.ok) return data;
+      return rejectWithValue(data.detail || 'Failed to fetch activity logs');
+    } catch (err) {
+      return rejectWithValue('Network error fetching activity logs');
+    }
+  }
+);
+
+// Async Thunks - Dataset Operations
+export const fetchDemoData = createAsyncThunk(
+  'audit/fetchDemoData',
+  async (_, { dispatch, rejectWithValue }) => {
+    try {
+      const res = await fetch(`${API_BASE}/api/datasets/demo-data`);
+      const data = await res.json();
+      if (data.status === 'success') {
+        dispatch(setDatasetId(data.dataset_id));
+        dispatch(setTransactions(data.data));
+        
+        // Trigger calculations
+        dispatch(runAnalysis());
+        dispatch(runModelComparison());
+        dispatch(runForecasting());
+        dispatch(fetchActivityLogs());
+        return { data: data.data, dataset_id: data.dataset_id };
+      } else {
+        return rejectWithValue('Failed to seed/fetch synthetic demo data.');
+      }
+    } catch (err) {
+      return rejectWithValue('Backend offline. Make sure the FastAPI server is running on port 8000.');
+    }
+  }
+);
+
+export const uploadCsvDataset = createAsyncThunk(
+  'audit/uploadCsvDataset',
+  async (file, { getState, rejectWithValue }) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    try {
+      const token = getState().audit.token;
+      const headers = {};
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      const res = await fetch(`${API_BASE}/api/datasets/upload-csv`, {
+        method: 'POST',
+        headers,
+        body: formData
+      });
+      const data = await res.json();
+      if (res.ok && data.status === 'success') {
+        return data;
+      } else {
+        return rejectWithValue(data.detail || 'Failed to parse uploaded statement.');
+      }
+    } catch (err) {
+      return rejectWithValue('Network error uploading CSV file.');
+    }
+  }
+);
+
+export const saveDatasetTransactions = createAsyncThunk(
+  'audit/saveDatasetTransactions',
+  async ({ datasetId, transactions }, { getState, dispatch, rejectWithValue }) => {
+    try {
+      const res = await fetch(`${API_BASE}/api/datasets/${datasetId}/save-transactions`, {
+        method: 'POST',
+        headers: getHeaders(getState()),
+        body: JSON.stringify({ transactions })
+      });
+      const data = await res.json();
+      if (res.ok && data.status === 'success') {
+        dispatch(setDatasetId(datasetId));
+        dispatch(setTransactions(transactions));
+        dispatch(runAnalysis());
+        dispatch(runModelComparison());
+        dispatch(runForecasting());
+        return datasetId;
+      } else {
+        return rejectWithValue(data.detail || 'Failed to save mapped transactions.');
+      }
+    } catch (err) {
+      return rejectWithValue('Network error saving mapped transactions.');
+    }
+  }
+);
+
 export const runAnalysis = createAsyncThunk(
   'audit/runAnalysis',
   async (_, { getState, rejectWithValue }) => {
-    const { transactions, selectedModel, selectedFeatures, modelParams } = getState().audit;
-    if (!transactions || transactions.length === 0) {
+    const { datasetId, selectedModel, selectedFeatures, modelParams } = getState().audit;
+    if (!datasetId) {
       return { data: [], pca: [], features_used: [], feature_shift: [] };
     }
     try {
-      const res = await fetch(`${API_BASE}/api/analyze`, {
+      const res = await fetch(`${API_BASE}/api/datasets/${datasetId}/analyze`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getHeaders(getState()),
         body: JSON.stringify({
-          transactions,
           model_name: selectedModel,
           selected_features: selectedFeatures,
           params: modelParams
         })
       });
       const data = await res.json();
-      if (data.status === 'success') {
+      if (res.ok && data.status === 'success') {
         return data;
       } else {
         return rejectWithValue(data.detail || 'Analysis pipeline returned an error.');
       }
     } catch (err) {
       return rejectWithValue('Connection to the backend failed during data analysis.');
-    }
-  }
-);
-
-export const fetchDemoData = createAsyncThunk(
-  'audit/fetchDemoData',
-  async (_, { dispatch, rejectWithValue }) => {
-    try {
-      const res = await fetch(`${API_BASE}/api/demo-data`);
-      const data = await res.json();
-      if (data.status === 'success') {
-        dispatch(setTransactions(data.data));
-        const analysisResult = await dispatch(runAnalysis()).unwrap();
-        // Fire comparison and forecast immediately to warm up the cache
-        dispatch(runModelComparison());
-        dispatch(runForecasting());
-        return data.data;
-      } else {
-        return rejectWithValue('Failed to fetch demo data.');
-      }
-    } catch (err) {
-      return rejectWithValue('Backend offline. Make sure the FastAPI server is running on port 8000.');
     }
   }
 );
@@ -100,7 +278,7 @@ export const runModelComparison = createAsyncThunk(
     try {
       const res = await fetch(`${API_BASE}/api/compare-models`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getHeaders(getState()),
         body: JSON.stringify({
           transactions,
           selected_features: selectedFeatures,
@@ -108,7 +286,7 @@ export const runModelComparison = createAsyncThunk(
         })
       });
       const data = await res.json();
-      if (data.status === 'success') {
+      if (res.ok && data.status === 'success') {
         return data.metrics;
       } else {
         return rejectWithValue(data.detail || 'Model comparison failed.');
@@ -127,20 +305,58 @@ export const runForecasting = createAsyncThunk(
     try {
       const res = await fetch(`${API_BASE}/api/forecast`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getHeaders(getState()),
         body: JSON.stringify({
           transactions,
           forecast_days: 30
         })
       });
       const data = await res.json();
-      if (data.status === 'success') {
+      if (res.ok && data.status === 'success') {
         return data;
       } else {
         return rejectWithValue('Spending forecasting failed.');
       }
     } catch (err) {
       return rejectWithValue('Connection failed during forecasting calculations.');
+    }
+  }
+);
+
+export const resolveAnomaly = createAsyncThunk(
+  'audit/resolveAnomaly',
+  async (txnId, { getState, dispatch, rejectWithValue }) => {
+    try {
+      const res = await fetch(`${API_BASE}/api/datasets/resolve/${txnId}`, {
+        method: 'POST',
+        headers: getHeaders(getState())
+      });
+      const data = await res.json();
+      if (res.ok && data.status === 'success') {
+        dispatch(runAnalysis());
+        dispatch(fetchActivityLogs());
+        return txnId;
+      } else {
+        return rejectWithValue(data.detail || 'Failed to resolve anomaly.');
+      }
+    } catch (err) {
+      return rejectWithValue('Connection failed during anomaly resolution.');
+    }
+  }
+);
+
+export const fetchDatasets = createAsyncThunk(
+  'audit/fetchDatasets',
+  async (_, { getState, rejectWithValue }) => {
+    try {
+      const res = await fetch(`${API_BASE}/api/datasets/list`, {
+        headers: getHeaders(getState())
+      });
+      const data = await res.json();
+      if (res.ok) return data;
+      return rejectWithValue(data.detail || 'Failed to fetch datasets list');
+    } catch (err) {
+      return rejectWithValue('Network error fetching datasets list');
     }
   }
 );
@@ -156,6 +372,9 @@ const auditSlice = createSlice({
       if (action.payload === 'demo') {
         state.error = null;
       }
+    },
+    setDatasetId: (state, action) => {
+      state.datasetId = action.payload;
     },
     setTransactions: (state, action) => {
       state.transactions = action.payload;
@@ -182,12 +401,6 @@ const auditSlice = createSlice({
     setActiveTab: (state, action) => {
       state.activeTab = action.payload;
     },
-    setIsEnterprise: (state, action) => {
-      state.isEnterprise = action.payload;
-    },
-    setIsModalOpen: (state, action) => {
-      state.isModalOpen = action.payload;
-    },
     setIsExpertMode: (state, action) => {
       state.isExpertMode = action.payload;
     },
@@ -198,7 +411,7 @@ const auditSlice = createSlice({
     },
     resetSimulation: (state) => {
       state.transactions = state.transactions.filter(
-        t => !t.Transaction_ID.startsWith('TXN-SIM')
+          t => !t.Transaction_ID.startsWith('TXN-SIM')
       );
       state.simulationData = [];
       state.resolvedTxnIds = [];
@@ -206,19 +419,13 @@ const auditSlice = createSlice({
     clearError: (state) => {
       state.error = null;
     },
-    resolveAnomaly: (state, action) => {
-      const txnId = action.payload;
-      if (!state.resolvedTxnIds.includes(txnId)) {
-        state.resolvedTxnIds.push(txnId);
-      }
-      
-      const mapper = t => t.Transaction_ID === txnId 
-        ? { ...t, Anomaly: 'Normal', Is_Anomaly: false, Anomaly_Type: 'Normal (Resolved)', Resolved: true } 
-        : t;
-      
-      state.transactions = state.transactions.map(mapper);
-      state.analyzedData = state.analyzedData.map(mapper);
-      state.simulationData = state.simulationData.map(mapper);
+    logoutUser: (state) => {
+      state.token = null;
+      state.user = null;
+      state.role = null;
+      localStorage.removeItem('token');
+      localStorage.removeItem('username');
+      localStorage.removeItem('role');
     }
   },
   extraReducers: (builder) => {
@@ -230,11 +437,7 @@ const auditSlice = createSlice({
       })
       .addCase(runAnalysis.fulfilled, (state, action) => {
         state.loading = false;
-        state.analyzedData = action.payload.data.map(item => 
-          state.resolvedTxnIds.includes(item.Transaction_ID)
-            ? { ...item, Anomaly: 'Normal', Is_Anomaly: false, Anomaly_Type: 'Normal (Resolved)', Resolved: true }
-            : item
-        );
+        state.analyzedData = action.payload.data;
         state.pcaData = action.payload.pca;
         state.featuresUsed = action.payload.features_used;
         state.featureShift = action.payload.feature_shift;
@@ -249,8 +452,9 @@ const auditSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(fetchDemoData.fulfilled, (state) => {
+      .addCase(fetchDemoData.fulfilled, (state, action) => {
         state.loading = false;
+        state.datasetId = action.payload.dataset_id;
       })
       .addCase(fetchDemoData.rejected, (state, action) => {
         state.loading = false;
@@ -279,25 +483,71 @@ const auditSlice = createSlice({
       })
       .addCase(runForecasting.rejected, (state) => {
         state.forecastLoading = false;
+      })
+      
+      // Auth Login
+      .addCase(loginUser.pending, (state) => {
+        state.authLoading = true;
+        state.authError = null;
+      })
+      .addCase(loginUser.fulfilled, (state, action) => {
+        state.authLoading = false;
+        state.token = action.payload.access_token;
+        state.user = action.payload.username;
+        state.role = action.payload.role;
+      })
+      .addCase(loginUser.rejected, (state, action) => {
+        state.authLoading = false;
+        state.authError = action.payload;
+      })
+      
+      // Auth Register
+      .addCase(registerUser.pending, (state) => {
+        state.authLoading = true;
+        state.authError = null;
+      })
+      .addCase(registerUser.fulfilled, (state, action) => {
+        state.authLoading = false;
+        state.token = action.payload.access_token;
+        state.user = action.payload.username;
+        state.role = action.payload.role;
+      })
+      .addCase(registerUser.rejected, (state, action) => {
+        state.authLoading = false;
+        state.authError = action.payload;
+      })
+      
+      // Fetch users list
+      .addCase(fetchUsers.fulfilled, (state, action) => {
+        state.usersList = action.payload;
+      })
+      
+      // Fetch activity logs
+      .addCase(fetchActivityLogs.fulfilled, (state, action) => {
+        state.activityLogs = action.payload;
+      })
+      
+      // Fetch datasets list
+      .addCase(fetchDatasets.fulfilled, (state, action) => {
+        state.datasetsList = action.payload;
       });
   }
 });
 
 export const {
   setDataSource,
+  setDatasetId,
   setTransactions,
   setSelectedModel,
   updateModelParams,
   setSelectedFeatures,
   toggleFeature,
   setActiveTab,
-  setIsEnterprise,
-  setIsModalOpen,
   setIsExpertMode,
   addSimulationData,
   resetSimulation,
   clearError,
-  resolveAnomaly
+  logoutUser
 } = auditSlice.actions;
 
 export default auditSlice.reducer;

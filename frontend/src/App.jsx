@@ -1,23 +1,26 @@
 import React, { useState, useEffect } from 'react';
-import { Shield, BarChart3, Search, Lightbulb, Settings, Database, Activity, RefreshCw } from 'lucide-react';
+import { Shield, BarChart3, Search, Lightbulb, Settings, Database, Activity, RefreshCw, LogOut } from 'lucide-react';
 import DashboardTab from './tabs/DashboardTab';
 import InspectorTab from './tabs/InspectorTab';
 import LabTab from './tabs/LabTab';
 import AuditTab from './tabs/AuditTab';
+import AdminTab from './tabs/AdminTab';
 
 // Custom Enterprise & Interactive Components
-import SubscriptionModal from './components/SubscriptionModal';
+import LoginScreen from './components/LoginScreen';
 import YoyoChatbot from './components/YoyoChatbot';
 import PlaygroundControls from './components/PlaygroundControls';
-import ParticleBackground from './components/ParticleBackground';
 import ErrorBoundary from './components/ErrorBoundary';
-import { playHoverBlip, playClickSound, playSuccessSynth } from './utils/audio';
 import { useAudit } from './hooks/useAudit';
 
 const API_BASE = 'http://localhost:8000';
 
 function App() {
   const {
+    token,
+    user,
+    role,
+    datasetId,
     dataSource,
     transactions,
     analyzedData,
@@ -30,9 +33,6 @@ function App() {
     modelParams,
     selectedFeatures,
     activeTab,
-    isEnterprise,
-    isModalOpen,
-    isExpertMode,
     simulationData,
     loading,
     error,
@@ -42,17 +42,18 @@ function App() {
     modifyModelParams,
     toggleFeatureSelection,
     changeTab,
-    setEnterpriseStatus,
-    setModalOpen,
-    setExpertModeStatus,
     injectSimulation,
     clearSimulation,
     triggerAnalysis,
-    updateTransactionsList
+    updateTransactionsList,
+    handleLogout,
+    uploadDatasetFile,
+    saveMappedTransactions
   } = useAudit();
 
   // Local state for CSV column mapper
   const [uploadedRaw, setUploadedRaw] = useState(null);
+  const [tempDatasetId, setTempDatasetId] = useState(null);
   const [csvColumns, setCsvColumns] = useState([]);
   const [mapping, setMapping] = useState({
     Date: '',
@@ -63,100 +64,60 @@ function App() {
     Payment_Method: ''
   });
   const [showMapper, setShowMapper] = useState(false);
+  const [dragActive, setDragActive] = useState(false);
 
-  // Initialize with demo data
+  // Initialize with demo data if logged in
   useEffect(() => {
-    if (dataSource === 'demo') {
+    if (token && dataSource === 'demo') {
       loadDemoData();
     }
-  }, [dataSource]);
+  }, [token, dataSource]);
 
-  // Audio cursor hover bindings
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-      document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
-    };
+  // If not logged in, render the login screen
+  if (!token) {
+    return (
+      <ErrorBoundary>
+        <LoginScreen />
+      </ErrorBoundary>
+    );
+  }
+
+  const handleDrag = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === "dragenter" || e.type === "dragover") {
+      setDragActive(true);
+    } else if (e.type === "dragleave") {
+      setDragActive(false);
+    }
+  };
+
+  const handleDrop = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
     
-    const handleMouseOver = (e) => {
-      const target = e.target;
-      if (!target) return;
-      
-      const isClickable = 
-        target.tagName === 'BUTTON' || 
-        target.tagName === 'A' || 
-        target.tagName === 'SELECT' || 
-        target.tagName === 'INPUT' || 
-        target.classList.contains('clickable') ||
-        target.closest('.clickable') ||
-        target.closest('.file-upload-container') ||
-        target.closest('.recharts-sector') ||
-        target.closest('.recharts-legend-item') ||
-        target.closest('.chatbot-toggle') ||
-        target.closest('.pricing-card');
-        
-      if (isClickable) {
-        if (!document.documentElement.classList.contains('cursor-hover')) {
-          playHoverBlip();
-        }
-        document.documentElement.classList.add('cursor-hover');
-      } else {
-        document.documentElement.classList.remove('cursor-hover');
-      }
-    };
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      await processUploadedFile(e.dataTransfer.files[0]);
+    }
+  };
 
-    const handleGlobalClick = (e) => {
-      const target = e.target;
-      if (!target) return;
+  const handleFileChange = async (e) => {
+    if (e.target.files && e.target.files[0]) {
+      await processUploadedFile(e.target.files[0]);
+    }
+  };
 
-      const isClickable = 
-        target.tagName === 'BUTTON' || 
-        target.tagName === 'A' || 
-        target.tagName === 'SELECT' || 
-        target.tagName === 'INPUT' || 
-        target.classList.contains('clickable') ||
-        target.closest('.clickable') ||
-        target.closest('.file-upload-container') ||
-        target.closest('.recharts-sector') ||
-        target.closest('.recharts-legend-item') ||
-        target.closest('.chatbot-toggle') ||
-        target.closest('.pricing-card');
-
-      if (isClickable) {
-        playClickSound();
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseover', handleMouseOver);
-    window.addEventListener('click', handleGlobalClick);
-    
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseover', handleMouseOver);
-      window.removeEventListener('click', handleGlobalClick);
-      document.documentElement.classList.remove('cursor-hover');
-    };
-  }, []);
-
-  const handleFileUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    
-    const formData = new FormData();
-    formData.append('file', file);
-    
+  const processUploadedFile = async (file) => {
     try {
-      const res = await fetch(`${API_BASE}/api/upload-csv`, {
-        method: 'POST',
-        body: formData
-      });
-      const data = await res.json();
-      if (data.status === 'success') {
+      const resultAction = await uploadDatasetFile(file);
+      if (uploadDatasetFile.fulfilled.match(resultAction)) {
+        const data = resultAction.payload;
         setUploadedRaw(data.data);
+        setTempDatasetId(data.dataset_id);
         setCsvColumns(data.columns);
         
-        // Auto-guess column mappings
+        // Guess column mappings
         const guess = { ...mapping };
         data.columns.forEach((col) => {
           const lCol = col.toLowerCase();
@@ -175,7 +136,7 @@ function App() {
         setMapping(guess);
         setShowMapper(true);
       } else {
-        alert('Failed to parse uploaded CSV.');
+        alert(resultAction.payload || 'Failed to upload and parse CSV.');
       }
     } catch (err) {
       alert('Connection to backend failed during file upload.');
@@ -202,22 +163,15 @@ function App() {
       };
     });
     
-    updateTransactionsList(standardized);
-    setShowMapper(false);
-    triggerAnalysis();
+    const resultAction = await saveMappedTransactions(tempDatasetId, standardized);
+    if (saveMappedTransactions.fulfilled.match(resultAction)) {
+      setShowMapper(false);
+    } else {
+      alert(resultAction.payload || 'Failed to save transactions to database.');
+    }
   };
 
-  const handleUpgradeSuccess = () => {
-    setEnterpriseStatus(true);
-    setModalOpen(false);
-    changeModel('One-Class SVM');
-    playSuccessSynth();
-    setTimeout(() => {
-      triggerAnalysis();
-    }, 50);
-  };
-
-  // Interactive playground simulation
+  // Interactive playground simulation injections
   const injectSpike = () => {
     const spikeTxn = {
       Transaction_ID: `TXN-SIM-SPIKE`,
@@ -271,19 +225,40 @@ function App() {
   return (
     <ErrorBoundary>
       <div className="app-container">
-        <ParticleBackground />
-        <div className="scanlines" />
-        <div className="vignette" />
-
-        {/* Custom GPU Cursor element */}
-        <div className="custom-cursor-dot" />
-        <div className="custom-cursor-ring" />
-
+        
         {/* Sidebar settings panel */}
         <div className="sidebar">
           <div className="sidebar-logo">
-            <Shield className="text-accent-cyan" size={24} style={{ filter: 'drop-shadow(0 0 5px var(--accent-cyan))' }} />
-            <span>YOYO <span>ANOMALY DETECTION</span></span>
+            <Shield className="text-accent-primary" size={22} style={{ color: '#6366f1' }} />
+            <span>ExpenseGuardian <span>AI</span></span>
+          </div>
+
+          {/* User Session Block */}
+          <div style={{
+            background: 'rgba(255,255,255,0.02)',
+            border: '1px solid var(--border-primary)',
+            borderRadius: '6px',
+            padding: '10px 12px',
+            marginBottom: '16px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '8px'
+          }}>
+            <div>
+              <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Active Auditor</div>
+              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>{user}</div>
+              <span style={{ fontSize: '0.68rem', backgroundColor: 'rgba(99, 102, 241, 0.1)', color: '#818cf8', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>
+                {role}
+              </span>
+            </div>
+            <button 
+              className="btn-secondary" 
+              onClick={handleLogout}
+              style={{ padding: '4px 8px', fontSize: '0.72rem', width: '100%', justifyContent: 'center', gap: '4px', border: '1px solid rgba(244, 63, 94, 0.2)', color: '#f43f5e' }}
+            >
+              <LogOut size={12} />
+              <span>Log Out</span>
+            </button>
           </div>
           
           {/* Segmented Mode Selector */}
@@ -300,12 +275,12 @@ function App() {
               className={`mode-toggle-btn ${isExpertMode ? 'active' : ''}`}
               onClick={() => setExpertModeStatus(true)}
             >
-              DS Lab (Expert)
+              DS Lab
             </button>
           </div>
           
           {/* Data controls */}
-          <div className="sidebar-title">📅 Ledger Feed</div>
+          <div className="sidebar-title">Ledger Feed</div>
           <div className="sidebar-radio-group">
             <button 
               className={`sidebar-radio-btn ${dataSource === 'demo' ? 'active' : ''}`}
@@ -322,68 +297,78 @@ function App() {
           </div>
           
           {dataSource === 'upload' && !showMapper && (
-            <div className="form-group">
+            <div 
+              className="form-group"
+              onDragEnter={handleDrag}
+              onDragOver={handleDrag}
+              onDragLeave={handleDrag}
+              onDrop={handleDrop}
+            >
               <input 
                 type="file" 
                 accept=".csv" 
-                onChange={handleFileUpload} 
+                onChange={handleFileChange} 
                 style={{ display: 'none' }} 
                 id="csv-file-input"
               />
-              <label htmlFor="csv-file-input" className="file-upload-container" style={{ display: 'block' }}>
-                <Database className="file-upload-icon" size={20} />
-                <div style={{ fontSize: '0.78rem', fontWeight: 700 }}>Parse CSV Ledger</div>
+              <label 
+                htmlFor="csv-file-input" 
+                className="file-upload-container" 
+                style={{ 
+                  display: 'block', 
+                  borderColor: dragActive ? '#6366f1' : 'var(--border-primary)',
+                  backgroundColor: dragActive ? 'rgba(99,102,241,0.02)' : 'transparent'
+                }}
+              >
+                <Database className="file-upload-icon" size={18} />
+                <div style={{ fontSize: '0.75rem', fontWeight: 600 }}>
+                  {dragActive ? "Drop CSV here" : "Parse or Drag CSV"}
+                </div>
               </label>
             </div>
           )}
 
           {/* Model selection */}
-          <div className="sidebar-title">{isExpertMode ? "🤖 Outlier Estimator" : "🤖 Detection Engine"}</div>
+          <div className="sidebar-title">{isExpertMode ? "Outlier Estimator" : "Detection Engine"}</div>
           <div className="form-group">
             <select 
               className="form-select"
               value={selectedModel}
               onChange={(e) => {
-                const val = e.target.value;
-                if (val === 'One-Class SVM' && !isEnterprise) {
-                  setModalOpen(true);
-                } else {
-                  changeModel(val);
-                  setTimeout(() => triggerAnalysis(), 50);
-                }
+                changeModel(e.target.value);
+                setTimeout(() => triggerAnalysis(), 50);
               }}
             >
               <option value="Ensemble">🛡️ Ensemble consensus</option>
               <option value="Isolation Forest">{isExpertMode ? "Isolation Forest" : "Smart AI Detector (IF)"}</option>
+              <option value="Autoencoder">{isExpertMode ? "Autoencoder (MLP)" : "Neural Net Auditor (AE)"}</option>
               <option value="Z-Score">{isExpertMode ? "Modified Z-Score" : "Deviation Analyzer (Z)"}</option>
               <option value="Local Outlier Factor">{isExpertMode ? "Local Outlier Factor" : "Pattern Matcher (LOF)"}</option>
-              <option value="One-Class SVM">{isExpertMode ? "One-Class SVM" : "Boundary Guard (SVM)"} {!isEnterprise ? '🔒' : '(Unlocked)'}</option>
+              <option value="One-Class SVM">{isExpertMode ? "One-Class SVM" : "Boundary Guard (SVM)"}</option>
             </select>
           </div>
           
           {/* Model Sensitivity Hyperparameters */}
-          <div className="sidebar-title">⚙️ Tuning Sensitivity</div>
-          <div style={{ background: 'rgba(255,255,255,0.01)', padding: '12px', borderRadius: '10px', border: '1px solid var(--border-glass)' }}>
+          <div className="sidebar-title">Tuning Sensitivity</div>
+          <div style={{ background: 'rgba(255,255,255,0.01)', padding: '12px', borderRadius: '6px', border: '1px solid var(--border-primary)' }}>
             
             {selectedModel === 'Ensemble' && (
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
-                Running <b>IF + LOF + SVM + Z</b> voting. Flagged when at least 2 models identify outlier traits.
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                Running <b>IF + AE + LOF + SVM + Z</b> voting. Flagged when at least 2 models identify outlier traits.
               </div>
             )}
 
             {selectedModel === 'Isolation Forest' && (
               <>
-                <div className="form-group">
+                <div className="form-group" style={{ marginBottom: '8px' }}>
                   <label className="form-label">{isExpertMode ? `Contamination: ${modelParams.contamination}` : `Flag Density: ${Math.round(modelParams.contamination * 1000) / 10}%`}</label>
                   <input 
                     type="range" min="0.005" max="0.10" step="0.005" className="form-range"
                     value={modelParams.contamination}
-                    onChange={(e) => {
-                      modifyModelParams({ contamination: parseFloat(e.target.value) });
-                    }}
+                    onChange={(e) => modifyModelParams({ contamination: parseFloat(e.target.value) })}
                   />
                 </div>
-                <div className="form-group">
+                <div className="form-group" style={{ marginBottom: 0 }}>
                   <label className="form-label">{isExpertMode ? `Estimators: ${modelParams.n_estimators}` : `Audit Depth: ${modelParams.n_estimators} Trees`}</label>
                   <input 
                     type="range" min="50" max="200" step="25" className="form-range"
@@ -393,10 +378,22 @@ function App() {
                 </div>
               </>
             )}
+
+            {selectedModel === 'Autoencoder' && (
+              <div className="form-group" style={{ marginBottom: 0 }}>
+                <label className="form-label">{isExpertMode ? `Contamination: ${modelParams.contamination}` : `Flag Density: ${Math.round(modelParams.contamination * 1000) / 10}%`}</label>
+                <input 
+                  type="range" min="0.005" max="0.10" step="0.005" className="form-range"
+                  value={modelParams.contamination}
+                  onChange={(e) => modifyModelParams({ contamination: parseFloat(e.target.value) })}
+                />
+                <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>Bottleneck layer trains dynamic compression reconstruction</span>
+              </div>
+            )}
             
             {selectedModel === 'Z-Score' && (
               <>
-                <div className="form-group">
+                <div className="form-group" style={{ marginBottom: '8px' }}>
                   <label className="form-label">{isExpertMode ? `Threshold: ${modelParams.threshold}` : `Strictness Cutoff: ${modelParams.threshold}`}</label>
                   <input 
                     type="range" min="1.5" max="5.0" step="0.1" className="form-range"
@@ -404,7 +401,7 @@ function App() {
                     onChange={(e) => modifyModelParams({ threshold: parseFloat(e.target.value) })}
                   />
                 </div>
-                <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: 0 }}>
                   <input 
                     type="checkbox" id="cat-zscore"
                     checked={modelParams.group_by_category}
@@ -417,7 +414,7 @@ function App() {
 
             {selectedModel === 'Local Outlier Factor' && (
               <>
-                <div className="form-group">
+                <div className="form-group" style={{ marginBottom: '8px' }}>
                   <label className="form-label">{isExpertMode ? `Contamination: ${modelParams.contamination}` : `Flag Density: ${Math.round(modelParams.contamination * 1000) / 10}%`}</label>
                   <input 
                     type="range" min="0.005" max="0.10" step="0.005" className="form-range"
@@ -425,7 +422,7 @@ function App() {
                     onChange={(e) => modifyModelParams({ contamination: parseFloat(e.target.value) })}
                   />
                 </div>
-                <div className="form-group">
+                <div className="form-group" style={{ marginBottom: 0 }}>
                   <label className="form-label">{isExpertMode ? `Neighbors: ${modelParams.n_neighbors}` : `Cluster Base: Last ${modelParams.n_neighbors} txns`}</label>
                   <input 
                     type="range" min="5" max="50" step="5" className="form-range"
@@ -437,9 +434,8 @@ function App() {
             )}
 
             {selectedModel === 'One-Class SVM' && (
-              <div className={`locked-container ${isEnterprise ? 'unlocked' : ''}`}>
-                {!isEnterprise && <span className="locked-badge">Enterprise</span>}
-                <div className="form-group">
+              <>
+                <div className="form-group" style={{ marginBottom: '8px' }}>
                   <label className="form-label">{isExpertMode ? `Nu: ${modelParams.nu}` : `Nu Outlier Limit: ${Math.round(modelParams.nu * 1000) / 10}%`}</label>
                   <input 
                     type="range" min="0.005" max="0.10" step="0.005" className="form-range"
@@ -447,7 +443,7 @@ function App() {
                     onChange={(e) => modifyModelParams({ nu: parseFloat(e.target.value) })}
                   />
                 </div>
-                <div className="form-group">
+                <div className="form-group" style={{ marginBottom: 0 }}>
                   <label className="form-label">Kernel Function</label>
                   <select 
                     className="form-select"
@@ -459,12 +455,12 @@ function App() {
                     <option value="poly">Curved shape (Poly)</option>
                   </select>
                 </div>
-              </div>
+              </>
             )}
           </div>
 
           {/* Feature Inputs checklist */}
-          <div className="sidebar-title">📊 Audited Feature Space</div>
+          <div className="sidebar-title">Audited Feature Space</div>
           <div style={{ flex: 1, overflowY: 'auto', paddingRight: '4px' }}>
             {[
               { id: 'Amount', text: 'Amount Size (₹ value)' },
@@ -493,39 +489,24 @@ function App() {
           <button 
             className="btn-primary" 
             onClick={triggerAnalysis}
-            style={{ width: '100%', marginTop: '16px', justifyContent: 'center' }}
+            style={{ width: '100%', marginTop: '16px', justifyContent: 'center', backgroundColor: '#6366f1', color: 'white' }}
             disabled={loading}
           >
-            {loading ? <RefreshCw className="animate-spin" size={16} /> : <Activity size={16} />}
-            <span>{loading ? 'Analyzing...' : 'Execute Audit'}</span>
+            {loading ? <RefreshCw className="animate-spin" size={14} /> : <Activity size={14} />}
+            <span style={{ marginLeft: '4px' }}>{loading ? 'Analyzing...' : 'Execute Audit'}</span>
           </button>
-
-          {/* Sidebar subscription trigger */}
-          {!isEnterprise ? (
-            <button 
-              className="btn-primary" 
-              style={{ width: '100%', marginTop: '12px', background: 'linear-gradient(135deg, var(--warning-color) 0%, #ca8a04 100%)', color: '#000', boxShadow: '0 4px 14px rgba(234, 179, 8, 0.3)' }}
-              onClick={() => setModalOpen(true)}
-            >
-              ⭐ Unlock Enterprise
-            </button>
-          ) : (
-            <div style={{ textAlign: 'center', color: 'var(--normal-color)', background: 'rgba(16, 185, 129, 0.08)', padding: '10px', borderRadius: '8px', border: '1px solid rgba(16, 185, 129, 0.2)', fontSize: '0.82rem', fontWeight: 700, marginTop: '12px' }}>
-              👑 Enterprise Guard Active
-            </div>
-          )}
         </div>
 
         {/* Main Content Pane */}
         <div className="main-content">
           <div className="app-header">
-            <div className="glow-title">YOYO ANOMALY DETECTION</div>
-            <div className="subtitle">AI Financial Intelligence & Decoupled Machine Learning Anomaly Detection Dashboard</div>
+            <div className="glow-title">ExpenseGuardian AI</div>
+            <div className="subtitle">Enterprise Expense Anomaly Detection & Financial Loss Prevention Engine</div>
           </div>
 
           {/* Error notifications */}
           {error && (
-            <div style={{ background: 'rgba(239, 68, 68, 0.12)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.25)', padding: '16px', borderRadius: '12px', marginBottom: '24px', fontSize: '0.88rem' }}>
+            <div style={{ background: 'rgba(244, 63, 94, 0.1)', color: '#f43f5e', border: '1px solid rgba(244, 63, 94, 0.2)', padding: '12px 16px', borderRadius: '6px', marginBottom: '24px', fontSize: '0.85rem' }}>
               🔴 Exception: {error}
             </div>
           )}
@@ -567,37 +548,48 @@ function App() {
               className={`tab-btn ${activeTab === 'overview' ? 'active' : ''}`}
               onClick={() => changeTab('overview')}
             >
-              <BarChart3 size={15} />
+              <BarChart3 size={14} />
               <span>Executive Dashboard</span>
             </button>
             <button 
               className={`tab-btn ${activeTab === 'inspector' ? 'active' : ''}`}
               onClick={() => changeTab('inspector')}
             >
-              <Search size={15} />
+              <Search size={14} />
               <span>Anomaly Inspector</span>
             </button>
             <button 
               className={`tab-btn ${activeTab === 'lab' ? 'active' : ''}`}
               onClick={() => changeTab('lab')}
             >
-              <Activity size={15} />
+              <Activity size={14} />
               <span>Diagnostics Laboratory</span>
             </button>
             <button 
               className={`tab-btn ${activeTab === 'reports' ? 'active' : ''}`}
               onClick={() => changeTab('reports')}
             >
-              <Lightbulb size={15} />
+              <Lightbulb size={14} />
               <span>Financial Intelligence</span>
             </button>
+            
+            {/* Show Admin Panel for Manager & Admin roles */}
+            {(role === 'Admin' || role === 'Manager') && (
+              <button 
+                className={`tab-btn ${activeTab === 'admin' ? 'active' : ''}`}
+                onClick={() => changeTab('admin')}
+              >
+                <Settings size={14} />
+                <span>Admin Settings</span>
+              </button>
+            )}
           </div>
 
           {/* Tab Views rendering */}
           {loading && analyzedData.length === 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '300px', gap: '20px' }}>
-              <RefreshCw className="animate-spin text-accent-cyan" size={40} style={{ color: 'var(--accent-cyan)' }} />
-              <span style={{ color: 'var(--text-secondary)', fontWeight: 700 }}>Extracting feature coordinates...</span>
+              <RefreshCw className="animate-spin text-accent-primary" size={32} style={{ color: '#6366f1' }} />
+              <span style={{ color: 'var(--text-secondary)', fontWeight: 600, fontSize: '0.9rem' }}>Extracting features & seeding database cache...</span>
             </div>
           ) : (
             <>
@@ -648,19 +640,16 @@ function App() {
                   forecastData={forecastData}
                 />
               )}
+
+              {activeTab === 'admin' && (role === 'Admin' || role === 'Manager') && (
+                <AdminTab />
+              )}
             </>
           )}
         </div>
 
         {/* AI Chatbot Floating Agent */}
         <YoyoChatbot />
-
-        {/* Sub modal */}
-        <SubscriptionModal 
-          isOpen={isModalOpen} 
-          onClose={() => setModalOpen(false)} 
-          onUpgradeSuccess={handleUpgradeSuccess}
-        />
       </div>
     </ErrorBoundary>
   );

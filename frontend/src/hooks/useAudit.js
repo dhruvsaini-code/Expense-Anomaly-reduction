@@ -1,13 +1,12 @@
 import { useSelector, useDispatch } from 'react-redux';
 import {
   setDataSource,
+  setDatasetId,
   setTransactions,
   setSelectedModel,
   updateModelParams,
   toggleFeature,
   setActiveTab,
-  setIsEnterprise,
-  setIsModalOpen,
   setIsExpertMode,
   addSimulationData,
   resetSimulation,
@@ -16,7 +15,16 @@ import {
   fetchDemoData,
   runModelComparison,
   runForecasting,
-  resolveAnomaly
+  resolveAnomaly,
+  loginUser,
+  registerUser,
+  logoutUser,
+  fetchUsers,
+  changeUserRole,
+  fetchActivityLogs,
+  fetchDatasets,
+  uploadCsvDataset,
+  saveDatasetTransactions
 } from '../store/auditSlice';
 
 export const useAudit = () => {
@@ -45,14 +53,6 @@ export const useAudit = () => {
 
   const changeTab = (tab) => {
     dispatch(setActiveTab(tab));
-  };
-
-  const setEnterpriseStatus = (status) => {
-    dispatch(setIsEnterprise(status));
-  };
-
-  const setModalOpen = (isOpen) => {
-    dispatch(setIsModalOpen(isOpen));
   };
 
   const setExpertModeStatus = (status) => {
@@ -99,6 +99,43 @@ export const useAudit = () => {
     dispatch(resolveAnomaly(txnId));
   };
 
+  // Auth Operations
+  const handleLogin = (credentials) => {
+    return dispatch(loginUser(credentials));
+  };
+
+  const handleRegister = (details) => {
+    return dispatch(registerUser(details));
+  };
+
+  const handleLogout = () => {
+    dispatch(logoutUser());
+  };
+
+  const getPlatformUsers = () => {
+    dispatch(fetchUsers());
+  };
+
+  const updateUserRole = (userId, role) => {
+    dispatch(changeUserRole({ userId, role }));
+  };
+
+  const getActivityLogsList = () => {
+    dispatch(fetchActivityLogs());
+  };
+
+  const getDatasetsList = () => {
+    dispatch(fetchDatasets());
+  };
+
+  const uploadDatasetFile = (file) => {
+    return dispatch(uploadCsvDataset(file));
+  };
+
+  const saveMappedTransactions = (datasetId, transactions) => {
+    return dispatch(saveDatasetTransactions({ datasetId, transactions }));
+  };
+
   return {
     ...state,
     changeDataSource,
@@ -107,8 +144,6 @@ export const useAudit = () => {
     modifyModelParams,
     toggleFeatureSelection,
     changeTab,
-    setEnterpriseStatus,
-    setModalOpen,
     setExpertModeStatus,
     injectSimulation,
     clearSimulation,
@@ -117,6 +152,15 @@ export const useAudit = () => {
     triggerForecasting,
     resetError,
     updateTransactionsList,
-    approveAnomaly
+    approveAnomaly,
+    handleLogin,
+    handleRegister,
+    handleLogout,
+    getPlatformUsers,
+    updateUserRole,
+    getActivityLogsList,
+    getDatasetsList,
+    uploadDatasetFile,
+    saveMappedTransactions
   };
 };

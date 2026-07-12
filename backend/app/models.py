@@ -179,6 +179,48 @@ def run_one_class_svm(df, X_scaled, nu=0.03, kernel='rbf', gamma='scale'):
     
     return df_out
 
+def run_autoencoder(df, X_scaled, contamination=0.03, random_state=42):
+    from sklearn.neural_network import MLPRegressor
+    df_out = df.copy()
+    
+    if len(X_scaled) < 5:
+        df_out['Anomaly_Score'] = np.zeros(len(df_out))
+        df_out['Anomaly'] = 'Normal'
+        df_out['Confidence_Score'] = np.full(len(df_out), 50.0)
+        return df_out
+        
+    n_features = X_scaled.shape[1]
+    bottleneck = max(2, n_features // 2)
+    hidden_layers = (n_features, bottleneck, n_features)
+    
+    model = MLPRegressor(
+        hidden_layer_sizes=hidden_layers,
+        activation='relu',
+        max_iter=250,
+        random_state=random_state,
+        early_stopping=True,
+        n_iter_no_change=10
+    )
+    
+    model.fit(X_scaled, X_scaled)
+    X_pred = model.predict(X_scaled)
+    
+    # Compute reconstruction error (MSE per sample)
+    errors = np.mean((X_scaled - X_pred) ** 2, axis=1)
+    
+    df_out['Anomaly_Score'] = errors
+    
+    # Threshold for top outliers
+    threshold = np.percentile(errors, 100 * (1 - contamination))
+    df_out['Anomaly'] = np.where(errors >= threshold, 'Anomaly', 'Normal')
+    
+    # Confidence score: distance from threshold scaled to 50-100%
+    score_diff = np.abs(errors - threshold)
+    std_diff = np.std(errors) + 1e-6
+    df_out['Confidence_Score'] = 50.0 + 50.0 * (score_diff / (score_diff + std_diff))
+    
+    return df_out
+
 def run_ensemble_detector(df, X_scaled, selected_features, params=None):
     if params is None:
         params = {}
@@ -187,18 +229,21 @@ def run_ensemble_detector(df, X_scaled, selected_features, params=None):
     df_if = run_isolation_forest(df, X_scaled, contamination=params.get('contamination', 0.03), n_estimators=params.get('n_estimators', 100))
     df_lof = run_local_outlier_factor(df, X_scaled, n_neighbors=params.get('n_neighbors', 20), contamination=params.get('contamination', 0.03))
     df_svm = run_one_class_svm(df, X_scaled, nu=params.get('nu', 0.03), kernel=params.get('kernel', 'rbf'))
+    df_ae = run_autoencoder(df, X_scaled, contamination=params.get('contamination', 0.03))
     
     # Extract decisions: 1 = Anomaly, 0 = Normal
     z_anom = (df_z['Anomaly'] == 'Anomaly').astype(int).values
     if_anom = (df_if['Anomaly'] == 'Anomaly').astype(int).values
     lof_anom = (df_lof['Anomaly'] == 'Anomaly').astype(int).values
     svm_anom = (df_svm['Anomaly'] == 'Anomaly').astype(int).values
+    ae_anom = (df_ae['Anomaly'] == 'Anomaly').astype(int).values
     
     # Extract scores
     z_scores = df_z['Anomaly_Score'].values
     if_scores = df_if['Anomaly_Score'].values
     lof_scores = df_lof['Anomaly_Score'].values
     svm_scores = df_svm['Anomaly_Score'].values
+    ae_scores = df_ae['Anomaly_Score'].values
     
     # Normalize scores to 0-1 scale
     def normalize_scores(scores):
@@ -213,19 +258,20 @@ def run_ensemble_detector(df, X_scaled, selected_features, params=None):
     if_norm = normalize_scores(if_scores)
     lof_norm = normalize_scores(lof_scores)
     svm_norm = normalize_scores(svm_scores)
+    ae_norm = normalize_scores(ae_scores)
     
     # Average of normalized scores scaled to 0-100
-    unified_scores = (z_norm + if_norm + lof_norm + svm_norm) / 4.0 * 100.0
+    unified_scores = (z_norm + if_norm + lof_norm + svm_norm + ae_norm) / 5.0 * 100.0
     
     # Voting logic: If 2 or more models flag as anomaly, class as anomaly
-    total_votes = z_anom + if_anom + lof_anom + svm_anom
+    total_votes = z_anom + if_anom + lof_anom + svm_anom + ae_anom
     ensemble_preds = np.where(total_votes >= 2, 'Anomaly', 'Normal')
     
     # Confidence Score: percentage of agreement (50% to 100%)
     confidence_scores = np.where(
         ensemble_preds == 'Anomaly',
-        total_votes / 4.0 * 100.0,
-        (4.0 - total_votes) / 4.0 * 100.0
+        (total_votes / 5.0) * 100.0,
+        ((5.0 - total_votes) / 5.0) * 100.0
     )
     
     df_out = df.copy()
@@ -238,6 +284,7 @@ def run_ensemble_detector(df, X_scaled, selected_features, params=None):
     df_out['IF_Vote'] = if_anom
     df_out['LOF_Vote'] = lof_anom
     df_out['SVM_Vote'] = svm_anom
+    df_out['AE_Vote'] = ae_anom
     
     return df_out
 
@@ -263,9 +310,13 @@ def detect_anomalies_pipeline(df, model_name="Isolation Forest", selected_featur
         nu = params.get('nu', 0.03)
         kernel = params.get('kernel', 'rbf')
         df_result = run_one_class_svm(df_feat, X_scaled, nu=nu, kernel=kernel)
+    elif model_name == "Autoencoder":
+        contamination = params.get('contamination', 0.03)
+        df_result = run_autoencoder(df_feat, X_scaled, contamination=contamination)
     elif model_name == "Ensemble":
         df_result = run_ensemble_detector(df_feat, X_scaled, features_used, params=params)
     else:
         raise ValueError(f"Unknown model name: {model_name}")
         
     return df_result, features_used
+
